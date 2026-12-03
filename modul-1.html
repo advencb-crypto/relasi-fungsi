@@ -1,0 +1,2797 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NŪMA (Numen Number) — Algebra | Modul Relasi & Fungsi (Bagian 1)</title>
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & THEME VARIABLES (Slate - Indigo - Emerald)
+       ========================================================================== */
+    :root {
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+
+      /* Light Theme */
+      --bg-app: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-surface-2: #f1f5f9;
+      --bg-surface-3: #e2e8f0;
+      --border-color: #cbd5e1;
+      --border-subtle: #e2e8f0;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+
+      --accent-indigo: #4f46e5;
+      --accent-indigo-hover: #4338ca;
+      --accent-indigo-soft: rgba(79, 70, 229, 0.12);
+      
+      --accent-emerald: #059669;
+      --accent-emerald-soft: rgba(5, 150, 105, 0.12);
+      
+      --accent-amber: #d97706;
+      --accent-amber-soft: rgba(217, 119, 6, 0.12);
+      
+      --accent-rose: #e11d48;
+      --accent-rose-soft: rgba(225, 29, 72, 0.12);
+
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 12px 28px rgba(15, 23, 42, 0.12);
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+    }
+
+    html.dark {
+      /* Dark Theme (Default untuk kenyamanan visual remaja) */
+      --bg-app: #090d16;
+      --bg-surface: #111827;
+      --bg-surface-2: #1e293b;
+      --bg-surface-3: #334155;
+      --border-color: #334155;
+      --border-subtle: #1e293b;
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+
+      --accent-indigo: #6366f1;
+      --accent-indigo-hover: #818cf8;
+      --accent-indigo-soft: rgba(99, 102, 241, 0.16);
+      
+      --accent-emerald: #10b981;
+      --accent-emerald-soft: rgba(16, 185, 129, 0.16);
+      
+      --accent-amber: #f59e0b;
+      --accent-amber-soft: rgba(245, 158, 11, 0.16);
+      
+      --accent-rose: #f43f5e;
+      --accent-rose-soft: rgba(244, 63, 94, 0.16);
+
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 6px 16px rgba(0, 0, 0, 0.4);
+      --shadow-lg: 0 14px 32px rgba(0, 0, 0, 0.55);
+    }
+
+    /* ==========================================================================
+       2. RESET & BASE TYPOGRAPHY
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-app);
+      color: var(--text-primary);
+      line-height: 1.6;
+      min-height: 100vh;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+    }
+
+    /* ==========================================================================
+       3. LAYOUT & HEADER DASHBOARD
+       ========================================================================== */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+      backdrop-filter: blur(12px);
+    }
+
+    .header-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 14px 20px;
+    }
+
+    .brand-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .brand-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent-indigo), var(--accent-emerald));
+      color: #fff;
+      font-weight: 800;
+      font-size: 1.15rem;
+      display: grid;
+      place-items: center;
+      letter-spacing: -0.5px;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(99, 102, 241, 0.35);
+    }
+
+    .brand-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+
+    .brand-subtitle {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .pill-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      background: var(--accent-indigo-soft);
+      color: var(--accent-indigo);
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .progress-widget {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg-surface-2);
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-color);
+    }
+
+    .progress-track {
+      width: 90px;
+      height: 8px;
+      background: var(--bg-surface-3);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent-indigo), var(--accent-emerald));
+      border-radius: 999px;
+      transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .progress-text {
+      font-size: 0.78rem;
+      font-weight: 700;
+      font-family: var(--font-mono);
+      color: var(--accent-emerald);
+    }
+
+    .icon-btn {
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-color);
+      font-size: 0.8rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.18s ease;
+    }
+
+    .icon-btn:hover {
+      background: var(--bg-surface-3);
+      transform: translateY(-1px);
+    }
+
+    /* Stepper Navigation */
+    .stepper-nav {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+    }
+
+    @media (max-width: 900px) {
+      .stepper-nav {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 520px) {
+      .stepper-nav {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .step-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface-2);
+      border: 1.5px solid transparent;
+      text-align: left;
+      transition: all 0.2s ease;
+    }
+
+    .step-btn:hover {
+      border-color: var(--border-color);
+      background: var(--bg-surface-3);
+    }
+
+    .step-btn.active {
+      background: var(--accent-indigo-soft);
+      border-color: var(--accent-indigo);
+    }
+
+    .step-btn.completed .step-num {
+      background: var(--accent-emerald);
+      color: #fff;
+    }
+
+    .step-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--bg-surface-3);
+      color: var(--text-primary);
+      font-size: 0.78rem;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .step-btn.active .step-num {
+      background: var(--accent-indigo);
+      color: #fff;
+    }
+
+    .step-meta {
+      overflow: hidden;
+    }
+
+    .step-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .step-time {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       4. MAIN CONTAINER & COMMON UI COMPONENTS
+       ========================================================================== */
+    .main-container {
+      max-width: 1240px;
+      margin: 24px auto 64px;
+      padding: 0 20px;
+    }
+
+    .cp-section {
+      display: none;
+      animation: fadeSlideIn 0.3s ease forwards;
+    }
+
+    .cp-section.active {
+      display: block;
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .cp-hero {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .cpa-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      background: var(--accent-emerald-soft);
+      color: var(--accent-emerald);
+      margin-bottom: 8px;
+    }
+
+    .cp-title {
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    .cp-desc {
+      color: var(--text-secondary);
+      max-width: 760px;
+      font-size: 0.95rem;
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .card-title {
+      font-size: 1rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      background: var(--accent-indigo);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.18s ease;
+      box-shadow: 0 2px 8px rgba(99, 102, 241, 0.3);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-indigo-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--bg-surface-2);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+      font-weight: 600;
+      font-size: 0.85rem;
+      padding: 9px 15px;
+      border-radius: var(--radius-sm);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.18s ease;
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-surface-3);
+    }
+
+    .btn-secondary.active-toggle {
+      background: var(--accent-indigo);
+      color: #fff;
+      border-color: var(--accent-indigo);
+    }
+
+    .btn-emerald {
+      background: var(--accent-emerald);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.18s ease;
+    }
+
+    .btn-emerald:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    /* ==========================================================================
+       5. CHECKPOINT 1: TIGA REPRESENTASI TERSINKRONISASI
+       ========================================================================== */
+    .preset-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .rep-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr 1.15fr;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 1024px) {
+      .rep-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .svg-box {
+      width: 100%;
+      background: var(--bg-surface-2);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pair-chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .pair-chip {
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: var(--bg-surface-2);
+      border: 1.5px solid var(--border-color);
+      transition: all 0.15s ease;
+    }
+
+    .pair-chip:hover, .pair-chip.highlighted {
+      background: var(--accent-indigo-soft);
+      border-color: var(--accent-indigo);
+      color: var(--accent-indigo);
+      transform: translateY(-2px);
+      font-weight: 700;
+    }
+
+    .set-notation-box {
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      line-height: 1.7;
+    }
+
+    /* Quick Check Box */
+    .quiz-card {
+      background: var(--bg-surface);
+      border: 1.5px solid var(--accent-indigo);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      margin-top: 20px;
+    }
+
+    .option-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .opt-btn {
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface-2);
+      border: 1.5px solid var(--border-color);
+      text-align: left;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: all 0.15s ease;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--accent-indigo);
+      background: var(--accent-indigo-soft);
+    }
+
+    .opt-btn.correct {
+      background: var(--accent-emerald-soft);
+      border-color: var(--accent-emerald);
+      color: var(--accent-emerald);
+      font-weight: 700;
+    }
+
+    .opt-btn.wrong {
+      background: var(--accent-rose-soft);
+      border-color: var(--accent-rose);
+      color: var(--accent-rose);
+    }
+
+    /* ==========================================================================
+       6. CHECKPOINT 2: DOMAIN, KODOMAIN & RANGE
+       ========================================================================== */
+    .dkr-layout {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 900px) {
+      .dkr-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .highlight-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .dkr-pill-btn {
+      padding: 9px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      border: 1.5px solid var(--border-color);
+      background: var(--bg-surface-2);
+      transition: all 0.18s ease;
+    }
+
+    .dkr-pill-btn[data-mode="domain"].active {
+      background: var(--accent-indigo);
+      border-color: var(--accent-indigo);
+      color: #fff;
+    }
+
+    .dkr-pill-btn[data-mode="codomain"].active {
+      background: var(--accent-amber);
+      border-color: var(--accent-amber);
+      color: #fff;
+    }
+
+    .dkr-pill-btn[data-mode="range"].active {
+      background: var(--accent-emerald);
+      border-color: var(--accent-emerald);
+      color: #fff;
+    }
+
+    .range-select-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    .selectable-member {
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface-2);
+      border: 2px solid var(--border-color);
+      font-weight: 700;
+      font-size: 0.92rem;
+      transition: all 0.15s ease;
+    }
+
+    .selectable-member.selected {
+      background: var(--accent-emerald-soft);
+      border-color: var(--accent-emerald);
+      color: var(--accent-emerald);
+    }
+
+    /* ==========================================================================
+       7. CHECKPOINT 3: LABORATORIUM FUNGSI VS BUKAN FUNGSI
+       ========================================================================== */
+    .lab-layout {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 960px) {
+      .lab-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .rule-check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-color);
+      margin-bottom: 10px;
+    }
+
+    .rule-status-icon {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+
+    .rule-pass {
+      background: var(--accent-emerald-soft);
+      color: var(--accent-emerald);
+    }
+
+    .rule-fail {
+      background: var(--accent-rose-soft);
+      color: var(--accent-rose);
+    }
+
+    .verdict-banner {
+      padding: 16px;
+      border-radius: var(--radius-md);
+      margin: 14px 0;
+      border: 2px solid;
+    }
+
+    .verdict-function {
+      background: var(--accent-emerald-soft);
+      border-color: var(--accent-emerald);
+    }
+
+    .verdict-not-function {
+      background: var(--accent-rose-soft);
+      border-color: var(--accent-rose);
+    }
+
+    .bijective-badge {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(16, 185, 129, 0.2));
+      border: 1.5px solid var(--accent-indigo);
+      font-size: 0.85rem;
+    }
+
+    .mission-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .mission-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-color);
+      font-size: 0.86rem;
+    }
+
+    .mission-item.done {
+      border-color: var(--accent-emerald);
+      background: var(--accent-emerald-soft);
+    }
+
+    /* ==========================================================================
+       8. CHECKPOINT 4: DETEKTIF SYARAT PEMETAAN (MINI GAME)
+       ========================================================================== */
+    .detective-hud {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: var(--bg-surface-2);
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      margin-bottom: 18px;
+      border: 1px solid var(--border-color);
+    }
+
+    .hud-stats {
+      display: flex;
+      gap: 16px;
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .detective-arena {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 880px) {
+      .detective-arena {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .verdict-choice-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 12px 0 18px;
+    }
+
+    .verdict-big-btn {
+      padding: 14px;
+      border-radius: var(--radius-sm);
+      border: 2px solid var(--border-color);
+      background: var(--bg-surface-2);
+      font-weight: 800;
+      font-size: 0.95rem;
+      transition: all 0.15s ease;
+    }
+
+    .verdict-big-btn.selected {
+      border-color: var(--accent-indigo);
+      background: var(--accent-indigo-soft);
+      color: var(--accent-indigo);
+    }
+
+    /* ==========================================================================
+       9. CHECKPOINT 5: LATIHAN BERJENJANG & SERTIFIKAT REFLEKSI
+       ========================================================================== */
+    .practice-item {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    .level-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--accent-indigo-soft);
+      color: var(--accent-indigo);
+      margin-bottom: 8px;
+    }
+
+    .explanation-box {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface-2);
+      border-left: 4px solid var(--accent-emerald);
+      font-size: 0.88rem;
+      display: none;
+    }
+
+    .explanation-box.visible {
+      display: block;
+    }
+
+    .reflection-textarea {
+      width: 100%;
+      min-height: 76px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface-2);
+      border: 1.5px solid var(--border-color);
+      font-size: 0.94rem;
+      resize: vertical;
+      margin-top: 10px;
+    }
+
+    .reflection-textarea:focus {
+      outline: none;
+      border-color: var(--accent-indigo);
+    }
+
+    /* Certificate Card */
+    .certificate-card {
+      margin-top: 24px;
+      padding: 28px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(145deg, var(--bg-surface), var(--bg-surface-2));
+      border: 2px solid var(--accent-emerald);
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cert-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 12px;
+      border-bottom: 1px dashed var(--border-color);
+      padding-bottom: 16px;
+      margin-bottom: 16px;
+    }
+
+    .cert-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin: 16px 0;
+    }
+
+    .cert-stat-box {
+      background: var(--bg-surface);
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+    }
+
+    .feedback-msg {
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .feedback-ok {
+      background: var(--accent-emerald-soft);
+      color: var(--accent-emerald);
+      border: 1px solid var(--accent-emerald);
+    }
+
+    .feedback-err {
+      background: var(--accent-rose-soft);
+      color: var(--accent-rose);
+      border: 1px solid var(--accent-rose);
+    }
+
+    /* Custom Modal Dialog (Pengganti confirm/alert) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 13, 22, 0.72);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      max-width: 420px;
+      width: 100%;
+      padding: 22px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    /* Print Styles for Certificate */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #certificate-printable, #certificate-printable * {
+        visibility: visible;
+      }
+      #certificate-printable {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        border: 2px solid #059669;
+        background: #ffffff !important;
+        color: #0f172a !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+  
+    /* ===== Navigasi antar-modul ===== */
+    .mod-switch{display:flex;gap:8px;margin-top:12px;overflow-x:auto;padding-bottom:2px}
+    .mod-link{display:flex;align-items:center;gap:8px;padding:7px 12px;border-radius:999px;border:1px solid var(--border-color,#334155);background:var(--bg-surface-2,#1e293b);color:var(--text-secondary,#cbd5e1);font-size:.78rem;font-weight:700;text-decoration:none;white-space:nowrap}
+    .mod-link:hover{border-color:var(--accent-indigo,#6366f1)}
+    .mod-link.current{border-color:var(--accent-indigo,#6366f1);color:var(--text-primary,#f8fafc);background:var(--accent-indigo-soft,rgba(99,102,241,.16))}
+    .mod-prog{font-family:var(--font-mono,monospace);font-size:.7rem;opacity:.8}
+    .in-hub .mod-switch{display:none}
+    .module-footer{margin-top:28px;padding:18px;border:1px dashed var(--border-color,#334155);border-radius:14px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+    .module-footer .mf-text{font-size:.84rem;color:var(--text-secondary,#cbd5e1);font-weight:600}
+    @media print{.module-footer,.mod-switch{display:none!important}}
+  </style>
+</head>
+<body>
+
+  <!-- =====================================================================
+       HEADER & DASHBOARD PROGRES
+       ===================================================================== -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-row">
+        <div class="brand-info">
+          <div class="brand-badge">NŪ</div>
+          <div>
+            <h1 class="brand-title">NŪMA (Numen Number) — Algebra | Modul Relasi &amp; Fungsi (Bagian 1)</h1>
+            <div class="brand-subtitle">
+              <span>Oleh: <strong>Lusia Adven Ningrum</strong></span>
+              <span>•</span>
+              <span class="pill-tag">SMP Kelas 8 • Pendekatan CPA</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="header-controls">
+          <div class="progress-widget" title="Progres belajar otomatis tersimpan di browser">
+            <span style="font-size: 0.76rem; font-weight: 600; color: var(--text-secondary);">Progres</span>
+            <div class="progress-track">
+              <div class="progress-fill" id="global-progress-fill"></div>
+            </div>
+            <span class="progress-text" id="global-progress-text">0%</span>
+          </div>
+          <button class="icon-btn" id="theme-toggle-btn" aria-label="Ganti Tema Tampilan">
+            <span id="theme-icon">☀️</span> <span id="theme-label">Mode Terang</span>
+          </button>
+          <button class="icon-btn" id="reset-progress-btn" title="Atur Ulang Semua Progres">
+            ↺ Reset
+          </button>
+        </div>
+      </div>
+
+      <!-- 5 Checkpoint Stepper Navigation -->
+      <div class="mod-switch" id="mod-switch" aria-label="Pindah bagian modul">
+        <a class="mod-link current" data-mod="1" href="modul-1.html"><span>Bagian 1 • Relasi & Fungsi</span><span class="mod-prog">0/5</span></a>
+        <a class="mod-link" data-mod="2" href="modul-2.html"><span>Bagian 2 • Mesin & Notasi f(x)</span><span class="mod-prog">0/5</span></a>
+        <a class="mod-link" data-mod="3" href="modul-3.html"><span>Bagian 3 • Grafik & Pemodelan</span><span class="mod-prog">0/5</span></a>
+      </div>
+
+      <nav class="stepper-nav" aria-label="Navigasi Checkpoint Pembelajaran">
+        <button class="step-btn active" data-step="1" onclick="goToCheckpoint(1)">
+          <span class="step-num" id="step-num-1">1</span>
+          <div class="step-meta">
+            <div class="step-label">Tiga Representasi</div>
+            <div class="step-time">CPA Konkret–Abstrak • ~15 mnt</div>
+          </div>
+        </button>
+        <button class="step-btn" data-step="2" onclick="goToCheckpoint(2)">
+          <span class="step-num" id="step-num-2">2</span>
+          <div class="step-meta">
+            <div class="step-label">Domain, Kodomain &amp; Range</div>
+            <div class="step-time">Struktur Pemetaan • ~12 mnt</div>
+          </div>
+        </button>
+        <button class="step-btn" data-step="3" onclick="goToCheckpoint(3)">
+          <span class="step-num" id="step-num-3">3</span>
+          <div class="step-meta">
+            <div class="step-label">Lab Fungsi &amp; Bijektif</div>
+            <div class="step-time">Eksplorasi Interaktif • ~18 mnt</div>
+          </div>
+        </button>
+        <button class="step-btn" data-step="4" onclick="goToCheckpoint(4)">
+          <span class="step-num" id="step-num-4">4</span>
+          <div class="step-meta">
+            <div class="step-label">Detektif Pemetaan</div>
+            <div class="step-time">Mini-Game Logika • ~15 mnt</div>
+          </div>
+        </button>
+        <button class="step-btn" data-step="5" onclick="goToCheckpoint(5)">
+          <span class="step-num" id="step-num-5">5</span>
+          <div class="step-meta">
+            <div class="step-label">Latihan &amp; Refleksi</div>
+            <div class="step-time">Evaluasi &amp; Sertifikat • ~15 mnt</div>
+          </div>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <!-- ===================================================================
+         CHECKPOINT 1: RELASI & TIGA REPRESENTASI (CPA)
+         =================================================================== -->
+    <section id="cp-1" class="cp-section active">
+      <div class="cp-hero">
+        <div>
+          <div class="cpa-badge">Checkpoint 1 • Concrete → Pictorial → Abstract (~15 Menit)</div>
+          <h2 class="cp-title">Memahami Relasi &amp; Tiga Cara Menyajikannya</h2>
+          <p class="cp-desc">
+            Dalam kehidupan sehari-hari, kita sering menghubungkan dua kelompok informasi—misalnya siswa dengan genre musik favorit, atau angka dengan faktornya. Dalam matematika, aturan yang memasangkan anggota himpunan <strong>A</strong> ke himpunan <strong>B</strong> disebut <strong>Relasi</strong>. Arahkan kursor atau klik anggota di bawah untuk melihat bagaimana ketiga representasi saling terhubung!
+          </p>
+        </div>
+      </div>
+
+      <!-- Preset Selector -->
+      <div class="preset-bar">
+        <span style="font-size: 0.85rem; font-weight: 700; color: var(--text-secondary);">Pilih Konteks Eksplorasi:</span>
+        <button class="btn-secondary active-toggle" data-preset="music" onclick="selectCp1Preset('music')">🎧 Playlist &amp; Mood Remaja</button>
+        <button class="btn-secondary" data-preset="shoes" onclick="selectCp1Preset('shoes')">👟 Ukuran Sepatu Tim Basket</button>
+        <button class="btn-secondary" data-preset="factors" onclick="selectCp1Preset('factors')">🔢 Relasi "Faktor Dari" (Angka)</button>
+      </div>
+
+      <!-- Synchronized 3 Representations Grid -->
+      <div class="rep-grid">
+        <!-- (a) Diagram Panah -->
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">1. Diagram Panah (Pictorial)</h3>
+            <span class="pill-tag">Arah Panah = Aturan</span>
+          </div>
+          <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 10px;" id="cp1-rule-desc"></p>
+          <div class="svg-box">
+            <svg id="cp1-arrow-svg" viewBox="0 0 360 280" width="100%" height="260" aria-label="Diagram Panah Relasi"></svg>
+          </div>
+          <p style="font-size: 0.78rem; color: var(--text-muted); margin-top: 8px;">
+            💡 <em>Tip: Arahkan kursor atau ketuk nama/angka di Himpunan A maupun panah untuk menyorot pasangannya.</em>
+          </p>
+        </div>
+
+        <!-- (b) Himpunan Pasangan Berurutan -->
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">2. Pasangan Berurutan (Abstract)</h3>
+            <span class="pill-tag">(x, y)</span>
+          </div>
+          <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 10px;">
+            Ditulis dalam tanda kurung kurawal <span class="mono">{ ... }</span> dengan format <span class="mono">(anggota A, anggota B)</span>:
+          </p>
+          <div class="set-notation-box">
+            <div style="color: var(--accent-indigo); font-weight: 700;">R = {</div>
+            <div class="pair-chip-list" id="cp1-pairs-container"></div>
+            <div style="color: var(--accent-indigo); font-weight: 700; margin-top: 8px;">}</div>
+          </div>
+          <div id="cp1-active-readout" style="margin-top: 14px; padding: 10px; border-radius: 8px; background: var(--bg-surface-2); font-size: 0.83rem; color: var(--text-secondary);">
+            Sorot salah satu pasangan untuk membaca makna hubungannya.
+          </div>
+        </div>
+
+        <!-- (c) Diagram Kartesius -->
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">3. Diagram Kartesius (Visual Koordinat)</h3>
+            <span class="pill-tag">Sumbu X &amp; Y</span>
+          </div>
+          <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 10px;">
+            Himpunan A pada sumbu mendatar (X), Himpunan B pada sumbu tegak (Y).
+          </p>
+          <div class="svg-box">
+            <svg id="cp1-cartesian-svg" viewBox="0 0 360 280" width="100%" height="260" aria-label="Diagram Kartesius Relasi"></svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Check Checkpoint 1 -->
+      <div class="quiz-card">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px;">
+          <h3 style="font-size: 1.05rem; font-weight: 800;">⚡ Quick Check Checkpoint 1 (Wajib Selesai untuk Lanjut)</h3>
+          <span class="pill-tag" id="cp1-qc-status">0/2 Terjawab Benar</span>
+        </div>
+
+        <div style="margin-bottom: 16px;">
+          <p style="font-size: 0.9rem; font-weight: 600;">1. Dalam penyajian Diagram Kartesius untuk relasi dari himpunan A ke himpunan B, anggota himpunan A selalu ditempatkan pada...</p>
+          <div class="option-grid" id="cp1-q1-opts">
+            <button class="opt-btn" onclick="checkCp1Quiz(1, 0, this)">Sumbu mendatar (horizontal / sumbu-X)</button>
+            <button class="opt-btn" onclick="checkCp1Quiz(1, 1, this)">Sumbu tegak (vertikal / sumbu-Y)</button>
+            <button class="opt-btn" onclick="checkCp1Quiz(1, 2, this)">Selalu di titik pusat koordinat (0, 0)</button>
+          </div>
+          <div id="cp1-q1-fb"></div>
+        </div>
+
+        <div>
+          <p style="font-size: 0.9rem; font-weight: 600;">2. Jika pasangan berurutan <span class="mono">(Nadia, 38)</span> ada dalam relasi "ukuran sepatu", maka pada Diagram Panah...</p>
+          <div class="option-grid" id="cp1-q2-opts">
+            <button class="opt-btn" onclick="checkCp1Quiz(2, 0, this)">Panah mengarah dari 38 menuju Nadia</button>
+            <button class="opt-btn" onclick="checkCp1Quiz(2, 1, this)">Panah mengarah dari Nadia menuju 38</button>
+            <button class="opt-btn" onclick="checkCp1Quiz(2, 2, this)">Nadia dan 38 berada di dalam satu himpunan yang sama</button>
+          </div>
+          <div id="cp1-q2-fb"></div>
+        </div>
+
+        <div style="margin-top: 18px; display: flex; justify-content: flex-end;">
+          <button class="btn-primary" onclick="goToCheckpoint(2)">Lanjut ke Checkpoint 2: Domain, Kodomain &amp; Range →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         CHECKPOINT 2: DOMAIN, KODOMAIN & RANGE
+         =================================================================== -->
+    <section id="cp-2" class="cp-section">
+      <div class="cp-hero">
+        <div>
+          <div class="cpa-badge">Checkpoint 2 • Struktur Himpunan Pemetaan (~12 Menit)</div>
+          <h2 class="cp-title">Membedakan Domain, Kodomain &amp; Range</h2>
+          <p class="cp-desc">
+            Tidak semua anggota di himpunan tujuan harus terkena panah. Klik tombol sorot di bawah untuk melihat perbedaan visual antara <strong>Daerah Asal (Domain)</strong>, <strong>Daerah Kawan (Kodomain)</strong>, dan <strong>Daerah Hasil (Range)</strong>.
+          </p>
+        </div>
+      </div>
+
+      <div class="dkr-layout">
+        <!-- Interactive Highlight Diagram -->
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Visualisasi Interaktif Daerah Relasi</h3>
+            <span class="pill-tag">Relasi: "Ekskul Pilihan"</span>
+          </div>
+
+          <div class="highlight-controls">
+            <button class="dkr-pill-btn active" data-mode="domain" onclick="setDkrHighlight('domain')">🔵 Sorot Domain (Daerah Asal)</button>
+            <button class="dkr-pill-btn" data-mode="codomain" onclick="setDkrHighlight('codomain')">🟠 Sorot Kodomain (Daerah Kawan)</button>
+            <button class="dkr-pill-btn" data-mode="range" onclick="setDkrHighlight('range')">🟢 Sorot Range (Daerah Hasil)</button>
+          </div>
+
+          <div class="svg-box">
+            <svg id="cp2-dkr-svg" viewBox="0 0 420 290" width="100%" height="280" aria-label="Diagram Domain Kodomain Range"></svg>
+          </div>
+
+          <div id="dkr-explanation-panel" style="margin-top: 14px; padding: 14px; border-radius: var(--radius-sm); background: var(--bg-surface-2); border-left: 4px solid var(--accent-indigo);">
+            <!-- Diisi dinamis oleh JS -->
+          </div>
+        </div>
+
+        <!-- Interactive Challenge: Identifikasi Range -->
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">🎯 Tantangan: Tentukan Anggota Range!</h3>
+            <button class="btn-secondary" style="padding: 5px 10px; font-size: 0.78rem;" onclick="generateDkrChallenge()">↻ Acak Soal Baru</button>
+          </div>
+
+          <p style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 10px;">
+            Perhatikan diagram panah relasi dari himpunan <strong>P</strong> ke himpunan <strong>Q</strong> di bawah ini:
+          </p>
+
+          <div class="svg-box" style="margin-bottom: 12px;">
+            <svg id="cp2-challenge-svg" viewBox="0 0 360 220" width="100%" height="210"></svg>
+          </div>
+
+          <p style="font-size: 0.88rem; font-weight: 700;">
+            Klik semua anggota Himpunan Q yang merupakan <span style="color: var(--accent-emerald);">Range (Daerah Hasil)</span>:
+          </p>
+
+          <div class="range-select-chips" id="cp2-range-options"></div>
+
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <button class="btn-emerald" onclick="verifyDkrChallenge()">Periksa Jawaban Range</button>
+          </div>
+          <div id="cp2-challenge-fb"></div>
+
+          <div style="margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--border-subtle); display: flex; justify-content: space-between; align-items: center;">
+            <button class="btn-secondary" onclick="goToCheckpoint(1)">← Kembali</button>
+            <button class="btn-primary" onclick="goToCheckpoint(3)">Lanjut ke Lab Fungsi →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         CHECKPOINT 3: LABORATORIUM "FUNGSI VS BUKAN FUNGSI"
+         =================================================================== -->
+    <section id="cp-3" class="cp-section">
+      <div class="cp-hero">
+        <div>
+          <div class="cpa-badge">Checkpoint 3 • Eksplorasi &amp; Pembuktian Konsep (~18 Menit)</div>
+          <h2 class="cp-title">Laboratorium "Fungsi vs Bukan Fungsi"</h2>
+          <p class="cp-desc">
+            Uji sendiri aturan emas sebuah <strong>Fungsi (Pemetaan)</strong>! Klik satu anggota di <strong>Domain (A)</strong> lalu klik anggota di <strong>Kodomain (B)</strong> untuk memasangkan atau menghapus panah. Amati bagaimana mesin analisis langsung mendeteksi status relasimu.
+          </p>
+        </div>
+      </div>
+
+      <div class="lab-layout">
+        <!-- Interactive Sandbox SVG -->
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">🧪 Kanvas Rakit Panah (A → B)</h3>
+            <div style="display: flex; gap: 6px;">
+              <button class="btn-secondary" style="padding: 6px 10px; font-size: 0.78rem;" onclick="clearLabArrows()">Hapus Semua Panah</button>
+            </div>
+          </div>
+
+          <div style="padding: 10px 12px; border-radius: 8px; background: var(--accent-indigo-soft); color: var(--accent-indigo); font-size: 0.84rem; font-weight: 600; margin-bottom: 12px;" id="lab-instruction-banner">
+            Langkah 1: Klik salah satu anggota di lingkaran kiri (Domain A) untuk mulai menarik panah.
+          </div>
+
+          <div class="svg-box">
+            <svg id="cp3-lab-svg" viewBox="0 0 460 330" width="100%" height="320" aria-label="Laboratorium Interaktif Fungsi"></svg>
+          </div>
+
+          <div style="margin-top: 12px; font-family: var(--font-mono); font-size: 0.82rem; color: var(--text-secondary);" id="lab-pairs-readout">
+            Pasangan aktif: { }
+          </div>
+        </div>
+
+        <!-- Live Rule Engine & Missions -->
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">⚙️ Mesin Analisis Syarat Fungsi</h3>
+          </div>
+
+          <!-- Syarat 1 -->
+          <div class="rule-check-item">
+            <div class="rule-status-icon rule-fail" id="rule1-icon">✕</div>
+            <div>
+              <div style="font-weight: 700; font-size: 0.9rem;">Syarat 1: Tidak Ada Domain yang Kosong</div>
+              <div style="font-size: 0.82rem; color: var(--text-secondary);" id="rule1-detail">
+                Setiap anggota Domain A wajib punya pasangan.
+              </div>
+            </div>
+          </div>
+
+          <!-- Syarat 2 -->
+          <div class="rule-check-item">
+            <div class="rule-status-icon rule-pass" id="rule2-icon">✓</div>
+            <div>
+              <div style="font-weight: 700; font-size: 0.9rem;">Syarat 2: Tidak Ada Domain yang Bercabang</div>
+              <div style="font-size: 0.82rem; color: var(--text-secondary);" id="rule2-detail">
+                Setiap anggota Domain A maksimal punya 1 panah keluar.
+              </div>
+            </div>
+          </div>
+
+          <!-- Verdict Banner -->
+          <div class="verdict-banner verdict-not-function" id="lab-verdict-box">
+            <div style="font-weight: 800; font-size: 1.05rem;" id="lab-verdict-title">STATUS: BUKAN FUNGSI</div>
+            <div style="font-size: 0.85rem; margin-top: 4px;" id="lab-verdict-desc">
+              Masih ada anggota Domain A yang belum memiliki pasangan.
+            </div>
+            <div class="bijective-badge" id="lab-bijective-badge" style="display: none;">
+              ✨ <strong>Bonus Terdeteksi: KORESPONDENSI SATU-SATU (Bijektif)!</strong><br>
+              Setiap anggota Domain A berpasangan tepat satu, DAN setiap anggota Kodomain B juga terpilih tepat satu kali!
+            </div>
+          </div>
+
+          <!-- 3 Lab Missions -->
+          <div style="margin-top: 16px;">
+            <h4 style="font-size: 0.92rem; font-weight: 800; margin-bottom: 8px;">🏆 Misi Eksplorasi Lab (Selesaikan Semua):</h4>
+            <div class="mission-list">
+              <div class="mission-item" id="mission-1">
+                <span id="m1-check">⬜</span>
+                <span><strong>Misi 1:</strong> Buat relasi <strong>BUKAN FUNGSI</strong> karena ada anggota domain yang bercabang (punya ≥ 2 panah).</span>
+              </div>
+              <div class="mission-item" id="mission-2">
+                <span id="m2-check">⬜</span>
+                <span><strong>Misi 2:</strong> Buat sebuah <strong>FUNGSI</strong> di mana semua anggota domain mengarah ke <strong>1 anggota kodomain yang sama</strong> (Fungsi Konstan).</span>
+              </div>
+              <div class="mission-item" id="mission-3">
+                <span id="m3-check">⬜</span>
+                <span><strong>Misi 3:</strong> Rangkai sebuah <strong>KORESPONDENSI SATU-SATU</strong> (semua 4 anggota A &amp; 4 anggota B berpasangan 1-ke-1).</span>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--border-subtle); display: flex; justify-content: space-between;">
+            <button class="btn-secondary" onclick="goToCheckpoint(2)">← Kembali</button>
+            <button class="btn-primary" onclick="goToCheckpoint(4)">Lanjut ke Detektif Pemetaan →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         CHECKPOINT 4: MINI GAME "DETEKTIF SYARAT PEMETAAN"
+         =================================================================== -->
+    <section id="cp-4" class="cp-section">
+      <div class="cp-hero">
+        <div>
+          <div class="cpa-badge">Checkpoint 4 • Penalaran Logis &amp; Argumentasi (~15 Menit)</div>
+          <h2 class="cp-title">Permainan Mini: Detektif Syarat Pemetaan</h2>
+          <p class="cp-desc">
+            Periksa 6 barang bukti relasi (berupa Diagram Panah, Pasangan Berurutan, dan Grafik Kartesius). Untuk setiap kasus, tentukan <strong>Statusnya</strong> lalu pilih <strong>Alasan Matematis</strong> yang paling akurat!
+          </p>
+        </div>
+      </div>
+
+      <div class="detective-hud">
+        <div style="font-weight: 800; font-size: 0.95rem;" id="det-case-indicator">Kasus 1 dari 6</div>
+        <div class="hud-stats">
+          <span style="color: var(--accent-indigo);">Skor: <span id="det-score">0</span></span>
+          <span style="color: var(--accent-amber);">Kombo: <span id="det-streak">0</span>🔥</span>
+          <span style="color: var(--accent-emerald);">Selesai: <span id="det-solved">0</span>/6</span>
+        </div>
+      </div>
+
+      <div class="detective-arena">
+        <!-- Evidence Viewer -->
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title" id="det-evidence-title">Barang Bukti #1</h3>
+            <span class="pill-tag" id="det-evidence-type">Diagram Panah</span>
+          </div>
+          <p style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 12px;" id="det-evidence-context"></p>
+          <div id="det-evidence-visual" class="svg-box" style="min-height: 240px; padding: 14px;"></div>
+        </div>
+
+        <!-- Two-step Deduction Panel -->
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">🔍 Lembar Analisis Detektif</h3>
+          </div>
+
+          <div style="font-size: 0.88rem; font-weight: 700;">Langkah 1: Apa kesimpulanmu tentang relasi ini?</div>
+          <div class="verdict-choice-row">
+            <button class="verdict-big-btn" id="det-btn-yes" onclick="selectDetectiveVerdict(true)">✅ FUNGSI (Pemetaan)</button>
+            <button class="verdict-big-btn" id="det-btn-no" onclick="selectDetectiveVerdict(false)">❌ BUKAN FUNGSI</button>
+          </div>
+
+          <div style="font-size: 0.88rem; font-weight: 700; margin-bottom: 8px;">Langkah 2: Pilih argumen/alasan yang membuktikan kesimpulanmu:</div>
+          <div style="display: flex; flex-direction: column; gap: 8px;" id="det-reasons-list"></div>
+
+          <div style="margin-top: 16px; display: flex; gap: 10px; flex-wrap: wrap;">
+            <button class="btn-emerald" id="det-submit-btn" onclick="submitDetectiveCase()">Kunci Jawaban Kasus</button>
+            <button class="btn-primary" id="det-next-btn" style="display: none;" onclick="nextDetectiveCase()">Kasus Berikutnya →</button>
+          </div>
+
+          <div id="det-feedback-box"></div>
+
+          <div style="margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--border-subtle); display: flex; justify-content: space-between;">
+            <button class="btn-secondary" onclick="goToCheckpoint(3)">← Kembali</button>
+            <button class="btn-primary" onclick="goToCheckpoint(5)">Lanjut ke Latihan &amp; Refleksi →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         CHECKPOINT 5: LATIHAN BERTAHAP & REFLEKSI 1 KALIMAT
+         =================================================================== -->
+    <section id="cp-5" class="cp-section">
+      <div class="cp-hero">
+        <div>
+          <div class="cpa-badge">Checkpoint 5 • Evaluasi Berjenjang &amp; Metakognisi (~15 Menit)</div>
+          <h2 class="cp-title">Latihan Bertahap &amp; Refleksi Akhir Modul</h2>
+          <p class="cp-desc">
+            Uji pemahamanmu dari Level 1 hingga Level 4, kemudian tuliskan kesimpulanmu dalam satu kalimat untuk menerbitkan <strong>Kartu Ringkasan Belajar Mandiri NŪMA</strong>.
+          </p>
+        </div>
+      </div>
+
+      <!-- 4 Tiered Practice Questions -->
+      <div id="practice-questions-container"></div>
+
+      <!-- 1-Sentence Reflection Box -->
+      <div class="card" style="border: 1.5px solid var(--accent-indigo); margin-top: 24px;">
+        <div class="card-header">
+          <h3 class="card-title">✍️ Kotak Refleksi 1 Kalimat (Penutup Sesi)</h3>
+          <span class="pill-tag">Anti-Kelelahan Kognitif</span>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 14px; align-items: start;">
+          <div>
+            <label for="student-name-input" style="font-size: 0.84rem; font-weight: 700; display: block; margin-bottom: 6px;">Nama Lengkap Siswa:</label>
+            <input type="text" id="student-name-input" placeholder="Contoh: Raka Pratama (8B)" style="width: 100%; padding: 10px 12px; border-radius: 8px; background: var(--bg-surface-2); border: 1.5px solid var(--border-color); font-size: 0.9rem;" />
+          </div>
+          <div>
+            <label for="reflection-input" style="font-size: 0.88rem; font-weight: 700; display: block;">
+              "Dalam satu kalimat dengan bahasamu sendiri, apa syarat mutlak agar sebuah relasi bisa disebut fungsi?"
+            </label>
+            <textarea id="reflection-input" class="reflection-textarea" placeholder="Tuliskan satu kalimat kesimpulanmu di sini..."></textarea>
+          </div>
+        </div>
+        <div style="margin-top: 14px; display: flex; justify-content: flex-end; gap: 10px;">
+          <button class="btn-emerald" onclick="saveReflectionAndComplete()">Simpan Refleksi &amp; Terbitkan Kartu Ringkasan</button>
+        </div>
+        <div id="reflection-fb"></div>
+      </div>
+
+      <!-- Summary & Printable Certificate -->
+      <div class="certificate-card" id="certificate-printable">
+        <div class="cert-header">
+          <div>
+            <div style="font-size: 0.78rem; font-weight: 800; letter-spacing: 0.06em; color: var(--accent-emerald); text-transform: uppercase;">
+              Bukti Eksplorasi Belajar Mandiri • Kurikulum Merdeka
+            </div>
+            <h3 style="font-size: 1.35rem; font-weight: 800; margin-top: 2px;">NŪMA (Numen Number) — Algebra</h3>
+            <p style="font-size: 0.86rem; color: var(--text-secondary);">Modul Relasi &amp; Fungsi (Bagian 1) • Guru Pengampu: <strong>Lusia Adven Ningrum</strong></p>
+          </div>
+          <button class="btn-primary no-print" onclick="window.print()">🖨️ Cetak / Simpan PDF Bukti Belajar</button>
+        </div>
+
+        <div style="font-size: 0.95rem; margin-bottom: 12px;">
+          Diberikan kepada: <strong id="cert-student-name" style="font-size: 1.08rem; color: var(--accent-indigo);">Siswa SMP Kelas 8</strong>
+        </div>
+
+        <div class="cert-stats-grid">
+          <div class="cert-stat-box">
+            <div style="font-size: 0.75rem; color: var(--text-muted);">Penyelesaian Modul</div>
+            <div style="font-size: 1.2rem; font-weight: 800; color: var(--accent-emerald);" id="cert-progress">0%</div>
+          </div>
+          <div class="cert-stat-box">
+            <div style="font-size: 0.75rem; color: var(--text-muted);">Skor Detektif Pemetaan</div>
+            <div style="font-size: 1.2rem; font-weight: 800; color: var(--accent-indigo);" id="cert-detective-score">0 Poin</div>
+          </div>
+          <div class="cert-stat-box">
+            <div style="font-size: 0.75rem; color: var(--text-muted);">Latihan Berjenjang</div>
+            <div style="font-size: 1.2rem; font-weight: 800;" id="cert-practice-score">0 / 4 Benar</div>
+          </div>
+          <div class="cert-stat-box">
+            <div style="font-size: 0.75rem; color: var(--text-muted);">Misi Laboratorium</div>
+            <div style="font-size: 1.2rem; font-weight: 800;" id="cert-lab-missions">0 / 3 Misi</div>
+          </div>
+        </div>
+
+        <div style="background: var(--bg-surface); padding: 14px; border-radius: var(--radius-sm); border: 1px solid var(--border-color);">
+          <div style="font-size: 0.78rem; font-weight: 700; color: var(--text-muted); margin-bottom: 4px;">REFLEKSI SISWA:</div>
+          <blockquote id="cert-reflection-quote" style="font-style: italic; font-size: 0.94rem; color: var(--text-primary);">
+            "Belum ada refleksi yang disimpan. Tuliskan refleksi 1 kalimatmu di atas."
+          </blockquote>
+        </div>
+      </div>
+
+      <div style="margin-top: 20px; display: flex; justify-content: flex-start;">
+        <button class="btn-secondary" onclick="goToCheckpoint(4)">← Kembali ke Detektif Pemetaan</button>
+      </div>
+    
+      <div class="module-footer no-print">
+        
+        <span class="mf-text">Selesai Bagian 1? Lanjutkan perjalanan belajarmu.</span>
+        <button class="btn-primary" data-mod="2">Lanjut ke Bagian 2: Mesin & Notasi f(x) →</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Custom Reset Confirmation Modal (Pengganti confirm() bawaan browser) -->
+  <div class="modal-backdrop" id="reset-modal">
+    <div class="modal-box">
+      <h3 style="font-size: 1.1rem; font-weight: 800; margin-bottom: 8px;">Atur Ulang Progres Belajar?</h3>
+      <p style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 18px;">
+        Semua skor detektif, misi laboratorium, jawaban latihan, dan refleksi yang tersimpan di perangkat ini akan dikembalikan ke awal.
+      </p>
+      <div style="display: flex; justify-content: flex-end; gap: 10px;">
+        <button class="btn-secondary" onclick="closeResetModal()">Batal</button>
+        <button class="btn-primary" style="background: var(--accent-rose);" onclick="confirmResetProgress()">Ya, Reset Semua</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       1. STATE MANAGEMENT & LOCALSTORAGE PERSISTENCE
+       ========================================================================== */
+    const STORAGE_KEY = 'numa_relasi_fungsi_bagian1_v1';
+
+    const defaultState = {
+      theme: 'dark',
+      currentStep: 1,
+      completedSteps: { 1: false, 2: false, 3: false, 4: false, 5: false },
+      cp1: { preset: 'music', q1Correct: false, q2Correct: false },
+      cp2: { highlight: 'domain', solved: false },
+      cp3: {
+        // Default initial arrows: A0->B0, A1->B2, A2->B1 (A3 belum punya pasangan)
+        edges: [[0, 0], [1, 2], [2, 1]],
+        missions: { m1: false, m2: false, m3: false }
+      },
+      cp4: {
+        currentCase: 0,
+        score: 0,
+        streak: 0,
+        solvedCases: [false, false, false, false, false, false]
+      },
+      cp5: {
+        answers: [null, null, null, null],
+        studentName: '',
+        reflection: ''
+      }
+    };
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(defaultState));
+        const parsed = JSON.parse(raw);
+        return {
+          ...defaultState,
+          ...parsed,
+          completedSteps: { ...defaultState.completedSteps, ...(parsed.completedSteps || {}) },
+          cp1: { ...defaultState.cp1, ...(parsed.cp1 || {}) },
+          cp2: { ...defaultState.cp2, ...(parsed.cp2 || {}) },
+          cp3: {
+            ...defaultState.cp3,
+            ...(parsed.cp3 || {}),
+            missions: { ...defaultState.cp3.missions, ...(parsed.cp3?.missions || {}) }
+          },
+          cp4: { ...defaultState.cp4, ...(parsed.cp4 || {}) },
+          cp5: { ...defaultState.cp5, ...(parsed.cp5 || {}) }
+        };
+      } catch (e) {
+        return JSON.parse(JSON.stringify(defaultState));
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        // Abaikan jika storage dibatasi
+      }
+      updateGlobalProgressUI();
+    }
+
+    /* ==========================================================================
+       2. THEME & NAVIGATION CONTROLLER
+       ========================================================================== */
+    function applyTheme(theme) {
+      const html = document.documentElement;
+      const icon = document.getElementById('theme-icon');
+      const label = document.getElementById('theme-label');
+      if (theme === 'dark') {
+        html.classList.add('dark');
+        icon.textContent = '☀️';
+        label.textContent = 'Mode Terang';
+      } else {
+        html.classList.remove('dark');
+        icon.textContent = '🌙';
+        label.textContent = 'Mode Gelap';
+      }
+      state.theme = theme;
+      saveState();
+    }
+
+    document.getElementById('theme-toggle-btn').addEventListener('click', () => {
+      applyTheme(state.theme === 'dark' ? 'light' : 'dark');
+    });
+
+    document.getElementById('reset-progress-btn').addEventListener('click', () => {
+      document.getElementById('reset-modal').classList.add('open');
+    });
+
+    function closeResetModal() {
+      document.getElementById('reset-modal').classList.remove('open');
+    }
+
+    function confirmResetProgress() {
+      localStorage.removeItem(STORAGE_KEY);
+      state = JSON.parse(JSON.stringify(defaultState));
+      closeResetModal();
+      initAllModules();
+      goToCheckpoint(1);
+    }
+
+    function goToCheckpoint(stepNum) {
+      state.currentStep = stepNum;
+      saveState();
+
+      document.querySelectorAll('.cp-section').forEach(sec => sec.classList.remove('active'));
+      document.getElementById(`cp-${stepNum}`).classList.add('active');
+
+      document.querySelectorAll('.step-btn').forEach(btn => {
+        const s = Number(btn.dataset.step);
+        btn.classList.toggle('active', s === stepNum);
+      });
+
+      if (stepNum === 5) {
+        updateCertificateUI();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function markCheckpointComplete(stepNum) {
+      state.completedSteps[stepNum] = true;
+      saveState();
+    }
+
+    function updateGlobalProgressUI() {
+      const completedCount = Object.values(state.completedSteps).filter(Boolean).length;
+      const pct = Math.round((completedCount / 5) * 100);
+
+      document.getElementById('global-progress-fill').style.width = `${pct}%`;
+      document.getElementById('global-progress-text').textContent = `${pct}%`;
+
+      for (let i = 1; i <= 5; i++) {
+        const btn = document.querySelector(`.step-btn[data-step="${i}"]`);
+        const numBadge = document.getElementById(`step-num-${i}`);
+        if (state.completedSteps[i]) {
+          btn.classList.add('completed');
+          numBadge.textContent = '✓';
+        } else {
+          btn.classList.remove('completed');
+          numBadge.textContent = i;
+        }
+      }
+    }
+
+    /* ==========================================================================
+       3. CHECKPOINT 1: RELASI & TIGA REPRESENTASI TERSINKRONISASI
+       ========================================================================== */
+    const cp1Presets = {
+      music: {
+        ruleDesc: 'Aturan Relasi: "menyukai genre musik" dari Himpunan Siswa (A) ke Himpunan Genre (B).',
+        setAName: 'A (Siswa)',
+        setBName: 'B (Genre)',
+        A: ['Alya', 'Bima', 'Citra', 'Daffa'],
+        B: ['Pop', 'Lo-Fi', 'Rock', 'Jazz'],
+        pairs: [
+          [0, 0], // Alya -> Pop
+          [0, 1], // Alya -> Lo-Fi (Alya suka 2 genre!)
+          [1, 2], // Bima -> Rock
+          [2, 1], // Citra -> Lo-Fi
+          [3, 0]  // Daffa -> Pop
+        ],
+        verb: 'menyukai genre'
+      },
+      shoes: {
+        ruleDesc: 'Aturan Relasi: "memiliki ukuran sepatu" dari Himpunan Pemain Basket (A) ke Ukuran (B).',
+        setAName: 'A (Pemain)',
+        setBName: 'B (Ukuran)',
+        A: ['Fajar', 'Gita', 'Hadi', 'Indra'],
+        B: ['38', '40', '41', '42'],
+        pairs: [
+          [0, 2], // Fajar -> 41
+          [1, 0], // Gita -> 38
+          [2, 3], // Hadi -> 42
+          [3, 2]  // Indra -> 41
+        ],
+        verb: 'memakai sepatu nomor'
+      },
+      factors: {
+        ruleDesc: 'Aturan Relasi: "adalah faktor dari" dari himpunan angka A ke himpunan angka B.',
+        setAName: 'A (Angka)',
+        setBName: 'B (Kelipatan)',
+        A: ['2', '3', '5', '7'],
+        B: ['4', '6', '9', '10'],
+        pairs: [
+          [0, 0], // 2 faktor dari 4
+          [0, 1], // 2 faktor dari 6
+          [0, 3], // 2 faktor dari 10
+          [1, 1], // 3 faktor dari 6
+          [1, 2], // 3 faktor dari 9
+          [2, 3]  // 5 faktor dari 10
+        ],
+        verb: 'adalah faktor dari'
+      }
+    };
+
+    let cp1HoveredPairIdx = null;
+
+    function selectCp1Preset(presetKey) {
+      state.cp1.preset = presetKey;
+      cp1HoveredPairIdx = null;
+      saveState();
+
+      document.querySelectorAll('.preset-bar .btn-secondary').forEach(btn => {
+        btn.classList.toggle('active-toggle', btn.dataset.preset === presetKey);
+      });
+
+      renderCp1Representations();
+    }
+
+    function setCp1Highlight(pairIndex) {
+      cp1HoveredPairIdx = pairIndex;
+      const data = cp1Presets[state.cp1.preset];
+
+      // Update pair chips
+      document.querySelectorAll('#cp1-pairs-container .pair-chip').forEach((chip, idx) => {
+        chip.classList.toggle('highlighted', idx === pairIndex);
+      });
+
+      // Update readout text
+      const readout = document.getElementById('cp1-active-readout');
+      if (pairIndex !== null && data.pairs[pairIndex]) {
+        const [aIdx, bIdx] = data.pairs[pairIndex];
+        readout.innerHTML = `✨ Pasangan terpilih: <strong class="mono" style="color:var(--accent-indigo)">(${data.A[aIdx]}, ${data.B[bIdx]})</strong> → Artinya: <strong>${data.A[aIdx]}</strong> ${data.verb} <strong>${data.B[bIdx]}</strong>.`;
+      } else {
+        readout.textContent = 'Sorot atau klik salah satu panah, pasangan, atau titik Kartesius untuk melihat sinkronisasinya.';
+      }
+
+      drawCp1ArrowSVG();
+      drawCp1CartesianSVG();
+    }
+
+    function renderCp1Representations() {
+      const data = cp1Presets[state.cp1.preset];
+      document.getElementById('cp1-rule-desc').textContent = data.ruleDesc;
+
+      // Render Pairs Chips
+      const container = document.getElementById('cp1-pairs-container');
+      container.innerHTML = '';
+      data.pairs.forEach(([aIdx, bIdx], idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'pair-chip' + (cp1HoveredPairIdx === idx ? ' highlighted' : '');
+        btn.textContent = `(${data.A[aIdx]}, ${data.B[bIdx]})`;
+        btn.onmouseenter = () => setCp1Highlight(idx);
+        btn.onclick = () => setCp1Highlight(idx);
+        container.appendChild(btn);
+      });
+
+      drawCp1ArrowSVG();
+      drawCp1CartesianSVG();
+    }
+
+    function drawCp1ArrowSVG() {
+      const svg = document.getElementById('cp1-arrow-svg');
+      const data = cp1Presets[state.cp1.preset];
+      const yPositions = [75, 125, 175, 225];
+
+      let html = `
+        <defs>
+          <marker id="arrow-normal" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+            <path d="M0,0 L8,4 L0,8 Z" fill="#64748b" />
+          </marker>
+          <marker id="arrow-active" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+            <path d="M0,0 L9,4.5 L0,9 Z" fill="#6366f1" />
+          </marker>
+        </defs>
+        <!-- Ovals -->
+        <rect x="28" y="42" width="104" height="214" rx="52" fill="rgba(99,102,241,0.08)" stroke="#6366f1" stroke-width="2" />
+        <rect x="228" y="42" width="104" height="214" rx="52" fill="rgba(16,185,129,0.08)" stroke="#10b981" stroke-width="2" />
+        <text x="80" y="28" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">${data.setAName}</text>
+        <text x="280" y="28" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">${data.setBName}</text>
+      `;
+
+      // Arrows
+      data.pairs.forEach(([aIdx, bIdx], idx) => {
+        const isActive = cp1HoveredPairIdx === idx;
+        const y1 = yPositions[aIdx];
+        const y2 = yPositions[bIdx];
+        html += `
+          <line x1="115" y1="${y1}" x2="242" y2="${y2}"
+            stroke="${isActive ? '#6366f1' : '#64748b'}"
+            stroke-width="${isActive ? '3.5' : '1.8'}"
+            stroke-opacity="${cp1HoveredPairIdx !== null && !isActive ? '0.3' : '1'}"
+            marker-end="url(#${isActive ? 'arrow-active' : 'arrow-normal'})"
+            style="cursor:pointer; transition: all 0.15s;"
+            onmouseenter="setCp1Highlight(${idx})"
+            onclick="setCp1Highlight(${idx})" />
+        `;
+      });
+
+      // Nodes A & B
+      data.A.forEach((item, i) => {
+        const y = yPositions[i];
+        const isHighlighted = cp1HoveredPairIdx !== null && data.pairs[cp1HoveredPairIdx][0] === i;
+        html += `
+          <g style="cursor:pointer" onmouseenter="highlightFirstPairFromA(${i})" onclick="highlightFirstPairFromA(${i})">
+            <circle cx="110" cy="${y}" r="5" fill="${isHighlighted ? '#6366f1' : '#94a3b8'}" />
+            <text x="98" y="${y + 4}" text-anchor="end" fill="${isHighlighted ? '#6366f1' : 'currentColor'}" font-size="12.5" font-weight="${isHighlighted ? '800' : '600'}">${item}</text>
+          </g>
+        `;
+      });
+
+      data.B.forEach((item, i) => {
+        const y = yPositions[i];
+        const isHighlighted = cp1HoveredPairIdx !== null && data.pairs[cp1HoveredPairIdx][1] === i;
+        html += `
+          <g>
+            <circle cx="250" cy="${y}" r="5" fill="${isHighlighted ? '#10b981' : '#94a3b8'}" />
+            <text x="262" y="${y + 4}" text-anchor="start" fill="${isHighlighted ? '#10b981' : 'currentColor'}" font-size="12.5" font-weight="${isHighlighted ? '800' : '600'}">${item}</text>
+          </g>
+        `;
+      });
+
+      svg.innerHTML = html;
+    }
+
+    function highlightFirstPairFromA(aIdx) {
+      const data = cp1Presets[state.cp1.preset];
+      const foundIdx = data.pairs.findIndex(p => p[0] === aIdx);
+      if (foundIdx !== -1) setCp1Highlight(foundIdx);
+    }
+
+    function drawCp1CartesianSVG() {
+      const svg = document.getElementById('cp1-cartesian-svg');
+      const data = cp1Presets[state.cp1.preset];
+      const originX = 78;
+      const originY = 230;
+      const xStep = 62;
+      const yStep = 46;
+
+      let html = `
+        <!-- Axes -->
+        <line x1="${originX}" y1="24" x2="${originX}" y2="${originY + 8}" stroke="currentColor" stroke-width="2" />
+        <line x1="${originX - 8}" y1="${originY}" x2="342" y2="${originY}" stroke="currentColor" stroke-width="2" />
+        <text x="335" y="${originY + 22}" text-anchor="end" fill="#6366f1" font-size="11" font-weight="700">Himpunan A</text>
+        <text x="${originX - 10}" y="18" text-anchor="start" fill="#10b981" font-size="11" font-weight="700">Himpunan B</text>
+      `;
+
+      // Grid lines & Labels
+      data.A.forEach((label, i) => {
+        const x = originX + (i + 1) * xStep;
+        html += `
+          <line x1="${x}" y1="32" x2="${x}" y2="${originY}" stroke="currentColor" stroke-opacity="0.1" stroke-dasharray="3,3" />
+          <text x="${x}" y="${originY + 18}" text-anchor="middle" fill="currentColor" font-size="11" font-weight="600">${label}</text>
+        `;
+      });
+
+      data.B.forEach((label, j) => {
+        const y = originY - (j + 1) * yStep;
+        html += `
+          <line x1="${originX}" y1="${y}" x2="335" y2="${y}" stroke="currentColor" stroke-opacity="0.1" stroke-dasharray="3,3" />
+          <text x="${originX - 10}" y="${y + 4}" text-anchor="end" fill="currentColor" font-size="11" font-weight="600">${label}</text>
+        `;
+      });
+
+      // Plotted Points
+      data.pairs.forEach(([aIdx, bIdx], idx) => {
+        const cx = originX + (aIdx + 1) * xStep;
+        const cy = originY - (bIdx + 1) * yStep;
+        const isActive = cp1HoveredPairIdx === idx;
+
+        if (isActive) {
+          html += `
+            <line x1="${cx}" y1="${cy}" x2="${cx}" y2="${originY}" stroke="#6366f1" stroke-width="1.8" stroke-dasharray="4,3" />
+            <line x1="${originX}" y1="${cy}" x2="${cx}" y2="${cy}" stroke="#10b981" stroke-width="1.8" stroke-dasharray="4,3" />
+          `;
+        }
+
+        html += `
+          <circle cx="${cx}" cy="${cy}" r="${isActive ? 8 : 6}"
+            fill="${isActive ? '#6366f1' : '#10b981'}"
+            stroke="#ffffff" stroke-width="2"
+            style="cursor:pointer; transition: r 0.15s;"
+            onmouseenter="setCp1Highlight(${idx})"
+            onclick="setCp1Highlight(${idx})" />
+        `;
+      });
+
+      svg.innerHTML = html;
+    }
+
+    function checkCp1Quiz(qNum, chosenIdx, btnEl) {
+      const correctIdx = qNum === 1 ? 0 : 1;
+      const parent = document.getElementById(`cp1-q${qNum}-opts`);
+      const fb = document.getElementById(`cp1-q${qNum}-fb`);
+
+      parent.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('correct', 'wrong'));
+
+      if (chosenIdx === correctIdx) {
+        btnEl.classList.add('correct');
+        fb.innerHTML = `<div class="feedback-msg feedback-ok">✓ Tepat sekali! ${qNum === 1 ? 'Himpunan asal (A) selalu berada di sumbu mendatar (X).' : 'Panah selalu berawal dari anggota himpunan asal (Nadia) menuju pasangannya (38).'}</div>`;
+        if (qNum === 1) state.cp1.q1Correct = true;
+        if (qNum === 2) state.cp1.q2Correct = true;
+      } else {
+        btnEl.classList.add('wrong');
+        fb.innerHTML = `<div class="feedback-msg feedback-err">✕ Belum tepat. Coba perhatikan kembali Diagram Kartesius dan Diagram Panah di atas!</div>`;
+      }
+
+      const count = (state.cp1.q1Correct ? 1 : 0) + (state.cp1.q2Correct ? 1 : 0);
+      document.getElementById('cp1-qc-status').textContent = `${count}/2 Terjawab Benar`;
+
+      if (state.cp1.q1Correct && state.cp1.q2Correct) {
+        markCheckpointComplete(1);
+      } else {
+        saveState();
+      }
+    }
+
+    /* ==========================================================================
+       4. CHECKPOINT 2: DOMAIN, KODOMAIN & RANGE
+       ========================================================================== */
+    const dkrDemoData = {
+      A: ['Andi', 'Bella', 'Candra', 'Dina'],
+      B: ['Basket', 'Robotik', 'Paduan Suara', 'Fotografi', 'Teater'],
+      edges: [[0, 0], [1, 1], [2, 0], [3, 3]] // Fotografi & Basket & Robotik kena panah; Paduan Suara & Teater tidak
+    };
+
+    function setDkrHighlight(mode) {
+      state.cp2.highlight = mode;
+      saveState();
+
+      document.querySelectorAll('.dkr-pill-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.mode === mode);
+      });
+
+      const panel = document.getElementById('dkr-explanation-panel');
+      if (mode === 'domain') {
+        panel.style.borderLeftColor = 'var(--accent-indigo)';
+        panel.innerHTML = `
+          <strong style="color:var(--accent-indigo);">🔵 Domain (Daerah Asal) = { Andi, Bella, Candra, Dina }</strong><br>
+          <span style="font-size:0.86rem;">Seluruh anggota himpunan pertama (Himpunan A) tempat panah berasal.</span>
+        `;
+      } else if (mode === 'codomain') {
+        panel.style.borderLeftColor = 'var(--accent-amber)';
+        panel.innerHTML = `
+          <strong style="color:var(--accent-amber);">🟠 Kodomain (Daerah Kawan) = { Basket, Robotik, Paduan Suara, Fotografi, Teater }</strong><br>
+          <span style="font-size:0.86rem;">Seluruh anggota himpunan kedua (Himpunan B), baik yang terkena panah maupun yang tidak terkena panah.</span>
+        `;
+      } else {
+        panel.style.borderLeftColor = 'var(--accent-emerald)';
+        panel.innerHTML = `
+          <strong style="color:var(--accent-emerald);">🟢 Range (Daerah Hasil) = { Basket, Robotik, Fotografi }</strong><br>
+          <span style="font-size:0.86rem;">Hanya anggota Kodomain B yang <strong>memiliki pasangan</strong> (terkena ujung panah). Perhatikan bahwa <em>Paduan Suara</em> dan <em>Teater</em> bukan anggota Range!</span>
+        `;
+      }
+
+      drawCp2DkrSVG(mode);
+    }
+
+    function drawCp2DkrSVG(mode) {
+      const svg = document.getElementById('cp2-dkr-svg');
+      const yA = [70, 125, 180, 235];
+      const yB = [55, 102, 150, 198, 245];
+      const rangeIndices = new Set(dkrDemoData.edges.map(e => e[1]));
+
+      const domainHighlight = mode === 'domain';
+      const codomainHighlight = mode === 'codomain';
+      const rangeHighlight = mode === 'range';
+
+      let html = `
+        <defs>
+          <marker id="dkr-arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+            <path d="M0,0 L8,4 L0,8 Z" fill="#10b981" />
+          </marker>
+        </defs>
+        <!-- Domain Oval -->
+        <rect x="26" y="34" width="124" height="232" rx="60"
+          fill="${domainHighlight ? 'rgba(99,102,241,0.22)' : 'rgba(99,102,241,0.06)'}"
+          stroke="#6366f1" stroke-width="${domainHighlight ? '3.5' : '1.5'}" />
+        <text x="88" y="22" text-anchor="middle" fill="#6366f1" font-size="12" font-weight="800">Himpunan A (Domain)</text>
+
+        <!-- Kodomain Oval -->
+        <rect x="246" y="28" width="152" height="244" rx="70"
+          fill="${codomainHighlight ? 'rgba(245,158,11,0.22)' : 'rgba(245,158,11,0.05)'}"
+          stroke="#f59e0b" stroke-width="${codomainHighlight ? '3.5' : '1.5'}" />
+        <text x="322" y="20" text-anchor="middle" fill="#f59e0b" font-size="12" font-weight="800">Himpunan B (Kodomain)</text>
+      `;
+
+      // Arrows
+      dkrDemoData.edges.forEach(([a, b]) => {
+        html += `<line x1="132" y1="${yA[a]}" x2="262" y2="${yB[b]}" stroke="#10b981" stroke-width="2.2" marker-end="url(#dkr-arr)" />`;
+      });
+
+      // Nodes A
+      dkrDemoData.A.forEach((name, i) => {
+        html += `
+          <circle cx="126" cy="${yA[i]}" r="5.5" fill="${domainHighlight ? '#6366f1' : '#94a3b8'}" />
+          <text x="114" y="${yA[i] + 4}" text-anchor="end" fill="currentColor" font-size="12.5" font-weight="${domainHighlight ? '800' : '600'}">${name}</text>
+        `;
+      });
+
+      // Nodes B
+      dkrDemoData.B.forEach((name, i) => {
+        const inRange = rangeIndices.has(i);
+        const activeRangeNode = rangeHighlight && inRange;
+        html += `
+          ${activeRangeNode ? `<rect x="256" y="${yB[i] - 14}" width="132" height="28" rx="14" fill="rgba(16,185,129,0.25)" stroke="#10b981" stroke-width="2" />` : ''}
+          <circle cx="268" cy="${yB[i]}" r="5.5" fill="${activeRangeNode ? '#10b981' : (codomainHighlight ? '#f59e0b' : '#94a3b8')}" />
+          <text x="280" y="${yB[i] + 4}" text-anchor="start" fill="currentColor" font-size="12" font-weight="${activeRangeNode ? '800' : '600'}">${name}</text>
+        `;
+      });
+
+      svg.innerHTML = html;
+    }
+
+    // Random Range Challenge
+    let currentDkrChallenge = null;
+    let selectedRangeMembers = new Set();
+
+    function generateDkrChallenge() {
+      const pools = [
+        {
+          P: ['1', '2', '3'],
+          Q: ['2', '4', '6', '8', '10'],
+          edges: [[0, 0], [1, 1], [2, 2]] // Range: 2, 4, 6
+        },
+        {
+          P: ['K', 'L', 'M', 'N'],
+          Q: ['Merah', 'Biru', 'Hijau', 'Kuning'],
+          edges: [[0, 1], [1, 1], [2, 3], [3, 1]] // Range: Biru, Kuning
+        },
+        {
+          P: ['4', '9', '16'],
+          Q: ['1', '2', '3', '4', '5'],
+          edges: [[0, 1], [1, 2], [2, 3]] // Range: 2, 3, 4
+        }
+      ];
+      currentDkrChallenge = pools[Math.floor(Math.random() * pools.length)];
+      selectedRangeMembers.clear();
+      document.getElementById('cp2-challenge-fb').innerHTML = '';
+
+      // Render SVG
+      const svg = document.getElementById('cp2-challenge-svg');
+      const yP = currentDkrChallenge.P.map((_, i) => 55 + i * 48);
+      const yQ = currentDkrChallenge.Q.map((_, i) => 38 + i * 38);
+
+      let html = `
+        <defs>
+          <marker id="ch-arr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+            <path d="M0,0 L7,3.5 L0,7 Z" fill="#6366f1" />
+          </marker>
+        </defs>
+        <rect x="35" y="20" width="90" height="182" rx="45" fill="rgba(99,102,241,0.08)" stroke="#6366f1" stroke-width="1.8" />
+        <rect x="235" y="16" width="95" height="190" rx="46" fill="rgba(16,185,129,0.08)" stroke="#10b981" stroke-width="1.8" />
+        <text x="80" y="13" text-anchor="middle" fill="currentColor" font-size="11" font-weight="700">Himpunan P</text>
+        <text x="282" y="13" text-anchor="middle" fill="currentColor" font-size="11" font-weight="700">Himpunan Q</text>
+      `;
+
+      currentDkrChallenge.edges.forEach(([p, q]) => {
+        html += `<line x1="106" y1="${yP[p]}" x2="252" y2="${yQ[q]}" stroke="#6366f1" stroke-width="2" marker-end="url(#ch-arr)" />`;
+      });
+
+      currentDkrChallenge.P.forEach((val, i) => {
+        html += `
+          <circle cx="102" cy="${yP[i]}" r="4.5" fill="#6366f1" />
+          <text x="90" y="${yP[i] + 4}" text-anchor="end" fill="currentColor" font-size="12" font-weight="700">${val}</text>
+        `;
+      });
+
+      currentDkrChallenge.Q.forEach((val, i) => {
+        html += `
+          <circle cx="256" cy="${yQ[i]}" r="4.5" fill="#10b981" />
+          <text x="268" y="${yQ[i] + 4}" text-anchor="start" fill="currentColor" font-size="12" font-weight="700">${val}</text>
+        `;
+      });
+
+      svg.innerHTML = html;
+
+      // Render selectable chips
+      const chipContainer = document.getElementById('cp2-range-options');
+      chipContainer.innerHTML = '';
+      currentDkrChallenge.Q.forEach((val, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'selectable-member';
+        btn.textContent = val;
+        btn.onclick = () => {
+          if (selectedRangeMembers.has(idx)) {
+            selectedRangeMembers.delete(idx);
+            btn.classList.remove('selected');
+          } else {
+            selectedRangeMembers.add(idx);
+            btn.classList.add('selected');
+          }
+        };
+        chipContainer.appendChild(btn);
+      });
+    }
+
+    function verifyDkrChallenge() {
+      const actualRange = new Set(currentDkrChallenge.edges.map(e => e[1]));
+      const fb = document.getElementById('cp2-challenge-fb');
+
+      const isMatch =
+        actualRange.size === selectedRangeMembers.size &&
+        [...actualRange].every(idx => selectedRangeMembers.has(idx));
+
+      if (isMatch) {
+        const names = [...actualRange].map(i => currentDkrChallenge.Q[i]).join(', ');
+        fb.innerHTML = `<div class="feedback-msg feedback-ok">🎉 Luar biasa! Range = { ${names} }. Kamu berhasil membedakan anggota kodomain yang terkena panah!</div>`;
+        state.cp2.solved = true;
+        markCheckpointComplete(2);
+      } else {
+        fb.innerHTML = `<div class="feedback-msg feedback-err">✕ Belum pas. Ingat: Range HANYA memuat anggota Himpunan Q yang terkena ujung panah. Periksa kembali!</div>`;
+      }
+    }
+
+    /* ==========================================================================
+       5. CHECKPOINT 3: LABORATORIUM "FUNGSI VS BUKAN FUNGSI"
+       ========================================================================== */
+    const labSetA = ['a₁', 'a₂', 'a₃', 'a₄'];
+    const labSetB = ['b₁', 'b₂', 'b₃', 'b₄'];
+    let labSelectedA = null;
+
+    function clearLabArrows() {
+      state.cp3.edges = [];
+      labSelectedA = null;
+      saveState();
+      renderLab();
+    }
+
+    function handleLabClickA(aIdx) {
+      labSelectedA = labSelectedA === aIdx ? null : aIdx;
+      renderLab();
+    }
+
+    function handleLabClickB(bIdx) {
+      if (labSelectedA === null) {
+        const banner = document.getElementById('lab-instruction-banner');
+        banner.textContent = '⚠️ Pilih dulu salah satu anggota di Domain A (lingkaran kiri) sebelum mengklik Kodomain B!';
+        return;
+      }
+
+      // Toggle edge [labSelectedA, bIdx]
+      const existingIdx = state.cp3.edges.findIndex(e => e[0] === labSelectedA && e[1] === bIdx);
+      if (existingIdx !== -1) {
+        state.cp3.edges.splice(existingIdx, 1);
+      } else {
+        state.cp3.edges.push([labSelectedA, bIdx]);
+      }
+
+      labSelectedA = null;
+      saveState();
+      renderLab();
+    }
+
+    function renderLab() {
+      const svg = document.getElementById('cp3-lab-svg');
+      const yPos = [68, 134, 200, 266];
+      const banner = document.getElementById('lab-instruction-banner');
+
+      if (labSelectedA !== null) {
+        banner.innerHTML = `✨ Anggota <strong>${labSetA[labSelectedA]}</strong> dipilih! Sekarang klik anggota di <strong>Kodomain B</strong> untuk memasang atau melepas panah.`;
+      } else {
+        banner.textContent = 'Klik salah satu anggota di Domain A (kiri), lalu klik anggota di Kodomain B (kanan) untuk mengatur panah.';
+      }
+
+      let html = `
+        <defs>
+          <marker id="lab-arr" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+            <path d="M0,0 L9,4.5 L0,9 Z" fill="#6366f1" />
+          </marker>
+        </defs>
+        <rect x="35" y="28" width="120" height="278" rx="60" fill="rgba(99,102,241,0.08)" stroke="#6366f1" stroke-width="2" />
+        <rect x="305" y="28" width="120" height="278" rx="60" fill="rgba(16,185,129,0.08)" stroke="#10b981" stroke-width="2" />
+        <text x="95" y="19" text-anchor="middle" fill="#6366f1" font-size="12.5" font-weight="800">Domain (A)</text>
+        <text x="365" y="19" text-anchor="middle" fill="#10b981" font-size="12.5" font-weight="800">Kodomain (B)</text>
+      `;
+
+      // Draw Arrows
+      state.cp3.edges.forEach(([a, b]) => {
+        html += `
+          <line x1="138" y1="${yPos[a]}" x2="318" y2="${yPos[b]}"
+            stroke="#6366f1" stroke-width="2.6" marker-end="url(#lab-arr)" />
+        `;
+      });
+
+      // Draw Nodes A (interactive buttons inside SVG)
+      labSetA.forEach((label, i) => {
+        const isSelected = labSelectedA === i;
+        html += `
+          <g style="cursor:pointer" onclick="handleLabClickA(${i})">
+            <rect x="52" y="${yPos[i] - 18}" width="86" height="36" rx="18"
+              fill="${isSelected ? '#6366f1' : 'rgba(99,102,241,0.18)'}"
+              stroke="#6366f1" stroke-width="2" />
+            <text x="95" y="${yPos[i] + 5}" text-anchor="middle"
+              fill="${isSelected ? '#ffffff' : 'currentColor'}" font-size="14" font-weight="800">${label}</text>
+          </g>
+        `;
+      });
+
+      // Draw Nodes B (interactive targets)
+      labSetB.forEach((label, i) => {
+        html += `
+          <g style="cursor:pointer" onclick="handleLabClickB(${i})">
+            <rect x="322" y="${yPos[i] - 18}" width="86" height="36" rx="18"
+              fill="rgba(16,185,129,0.18)" stroke="#10b981" stroke-width="2" />
+            <text x="365" y="${yPos[i] + 5}" text-anchor="middle"
+              fill="currentColor" font-size="14" font-weight="800">${label}</text>
+          </g>
+        `;
+      });
+
+      svg.innerHTML = html;
+
+      // Update pairs readout
+      const sortedEdges = [...state.cp3.edges].sort((x, y) => x[0] - y[0] || x[1] - y[1]);
+      const pairText = sortedEdges.map(([a, b]) => `(${labSetA[a]}, ${labSetB[b]})`).join(', ');
+      document.getElementById('lab-pairs-readout').textContent = `Pasangan aktif: { ${pairText} }`;
+
+      evaluateLabRules();
+    }
+
+    function evaluateLabRules() {
+      const outCounts = [0, 0, 0, 0];
+      const inCounts = [0, 0, 0, 0];
+
+      state.cp3.edges.forEach(([a, b]) => {
+        outCounts[a]++;
+        inCounts[b]++;
+      });
+
+      const emptyDomains = labSetA.filter((_, i) => outCounts[i] === 0);
+      const branchingDomains = labSetA.filter((_, i) => outCounts[i] > 1);
+
+      const rule1Pass = emptyDomains.length === 0;
+      const rule2Pass = branchingDomains.length === 0;
+      const isFunction = rule1Pass && rule2Pass;
+      const isBijective = isFunction && inCounts.every(c => c === 1);
+
+      // Update Rule 1 UI
+      const r1Icon = document.getElementById('rule1-icon');
+      const r1Detail = document.getElementById('rule1-detail');
+      r1Icon.className = `rule-status-icon ${rule1Pass ? 'rule-pass' : 'rule-fail'}`;
+      r1Icon.textContent = rule1Pass ? '✓' : '✕';
+      r1Detail.textContent = rule1Pass
+        ? 'Terpenuhi! Semua anggota Domain A memiliki pasangan.'
+        : `Belum terpenuhi: Anggota { ${emptyDomains.join(', ')} } belum memiliki pasangan.`;
+
+      // Update Rule 2 UI
+      const r2Icon = document.getElementById('rule2-icon');
+      const r2Detail = document.getElementById('rule2-detail');
+      r2Icon.className = `rule-status-icon ${rule2Pass ? 'rule-pass' : 'rule-fail'}`;
+      r2Icon.textContent = rule2Pass ? '✓' : '✕';
+      r2Detail.textContent = rule2Pass
+        ? 'Terpenuhi! Tidak ada anggota Domain A yang bercabang.'
+        : `Belum terpenuhi: Anggota { ${branchingDomains.join(', ')} } memiliki lebih dari 1 panah keluar.`;
+
+      // Update Verdict Box
+      const vBox = document.getElementById('lab-verdict-box');
+      const vTitle = document.getElementById('lab-verdict-title');
+      const vDesc = document.getElementById('lab-verdict-desc');
+      const bijBadge = document.getElementById('lab-bijective-badge');
+
+      if (isFunction) {
+        vBox.className = 'verdict-banner verdict-function';
+        vTitle.textContent = '✅ STATUS: FUNGSI (PEMETAAN)';
+        vTitle.style.color = 'var(--accent-emerald)';
+        vDesc.textContent = 'Selamat! Setiap anggota Domain A berpasangan tepat satu dengan anggota Kodomain B.';
+      } else {
+        vBox.className = 'verdict-banner verdict-not-function';
+        vTitle.textContent = '❌ STATUS: BUKAN FUNGSI';
+        vTitle.style.color = 'var(--accent-rose)';
+        const reasons = [];
+        if (!rule1Pass) reasons.push(`ada anggota domain kosong (${emptyDomains.join(', ')})`);
+        if (!rule2Pass) reasons.push(`ada anggota domain bercabang (${branchingDomains.join(', ')})`);
+        vDesc.textContent = `Alasan: ${reasons.join(' dan ')}.`;
+      }
+
+      bijBadge.style.display = isBijective ? 'block' : 'none';
+
+      // Check Missions
+      // Misi 1: Bukan fungsi karena bercabang
+      if (!isFunction && !rule2Pass) state.cp3.missions.m1 = true;
+
+      // Misi 2: Fungsi konstan (semua domain menuju 1 anggota kodomain yang sama)
+      const uniqueTargets = new Set(state.cp3.edges.map(e => e[1]));
+      if (isFunction && uniqueTargets.size === 1) state.cp3.missions.m2 = true;
+
+      // Misi 3: Korespondensi satu-satu
+      if (isBijective) state.cp3.missions.m3 = true;
+
+      updateMissionsUI();
+    }
+
+    function updateMissionsUI() {
+      ['m1', 'm2', 'm3'].forEach((key, idx) => {
+        const done = state.cp3.missions[key];
+        const item = document.getElementById(`mission-${idx + 1}`);
+        const check = document.getElementById(`${key}-check`);
+        item.classList.toggle('done', done);
+        check.textContent = done ? '✅' : '⬜';
+      });
+
+      if (state.cp3.missions.m1 && state.cp3.missions.m2 && state.cp3.missions.m3) {
+        markCheckpointComplete(3);
+      } else {
+        saveState();
+      }
+    }
+
+    /* ==========================================================================
+       6. CHECKPOINT 4: DETEKTIF SYARAT PEMETAAN (6 KASUS INTERAKTIF)
+       ========================================================================== */
+    const detectiveCases = [
+      {
+        title: 'Barang Bukti #1: Relasi Ekstrakurikuler',
+        type: 'Diagram Panah',
+        context: 'Relasi dari himpunan siswa A = {Raka, Sari, Tono} ke himpunan B = {Futsal, Tari, Catur}.',
+        isFunction: false,
+        reasons: [
+          'Anggota domain "Raka" memiliki dua pasangan sekaligus di kodomain.',
+          'Anggota kodomain "Catur" tidak memiliki pasangan.',
+          'Setiap anggota domain memiliki tepat satu pasangan.'
+        ],
+        correctReasonIdx: 0,
+        explanation: 'Syarat fungsi dilanggar karena anggota domain "Raka" bercabang (memilih Futsal dan Tari sekaligus).',
+        renderVisual: () => `
+          <svg viewBox="0 0 340 210" width="100%" height="200">
+            <rect x="25" y="20" width="95" height="170" rx="45" fill="rgba(99,102,241,0.1)" stroke="#6366f1" stroke-width="2"/>
+            <rect x="220" y="20" width="95" height="170" rx="45" fill="rgba(16,185,129,0.1)" stroke="#10b981" stroke-width="2"/>
+            <line x1="102" y1="60" x2="236" y2="60" stroke="#f43f5e" stroke-width="2.5"/>
+            <line x1="102" y1="60" x2="236" y2="105" stroke="#f43f5e" stroke-width="2.5"/>
+            <line x1="102" y1="105" x2="236" y2="105" stroke="#6366f1" stroke-width="2"/>
+            <line x1="102" y1="150" x2="236" y2="60" stroke="#6366f1" stroke-width="2"/>
+            <text x="92" y="64" text-anchor="end" fill="currentColor" font-size="12" font-weight="700">Raka</text>
+            <text x="92" y="109" text-anchor="end" fill="currentColor" font-size="12" font-weight="700">Sari</text>
+            <text x="92" y="154" text-anchor="end" fill="currentColor" font-size="12" font-weight="700">Tono</text>
+            <text x="245" y="64" fill="currentColor" font-size="12" font-weight="700">Futsal</text>
+            <text x="245" y="109" fill="currentColor" font-size="12" font-weight="700">Tari</text>
+            <text x="245" y="154" fill="currentColor" font-size="12" font-weight="700">Catur</text>
+          </svg>
+        `
+      },
+      {
+        title: 'Barang Bukti #2: Relasi Bulan Lahir',
+        type: 'Diagram Panah',
+        context: 'Relasi dari A = {Dina, Eko, Farah} ke B = {Januari, Mei, Agustus}.',
+        isFunction: true,
+        reasons: [
+          'Bukan fungsi karena bulan "Mei" dipilih oleh dua orang.',
+          'Setiap anggota domain memiliki tepat satu pasangan di kodomain.',
+          'Bukan fungsi karena "Agustus" tidak terpilih.'
+        ],
+        correctReasonIdx: 1,
+        explanation: 'Ini adalah FUNGSI! Anggota kodomain boleh dipilih lebih dari sekali atau tidak terpilih sama sekali, asalkan setiap anggota domain (Dina, Eko, Farah) punya tepat satu pasangan.',
+        renderVisual: () => `
+          <svg viewBox="0 0 340 210" width="100%" height="200">
+            <rect x="25" y="20" width="95" height="170" rx="45" fill="rgba(99,102,241,0.1)" stroke="#6366f1" stroke-width="2"/>
+            <rect x="220" y="20" width="95" height="170" rx="45" fill="rgba(16,185,129,0.1)" stroke="#10b981" stroke-width="2"/>
+            <line x1="102" y1="60" x2="236" y2="105" stroke="#10b981" stroke-width="2.2"/>
+            <line x1="102" y1="105" x2="236" y2="60" stroke="#10b981" stroke-width="2.2"/>
+            <line x1="102" y1="150" x2="236" y2="105" stroke="#10b981" stroke-width="2.2"/>
+            <text x="92" y="64" text-anchor="end" fill="currentColor" font-size="12" font-weight="700">Dina</text>
+            <text x="92" y="109" text-anchor="end" fill="currentColor" font-size="12" font-weight="700">Eko</text>
+            <text x="92" y="154" text-anchor="end" fill="currentColor" font-size="12" font-weight="700">Farah</text>
+            <text x="245" y="64" fill="currentColor" font-size="12" font-weight="700">Januari</text>
+            <text x="245" y="109" fill="currentColor" font-size="12" font-weight="700">Mei</text>
+            <text x="245" y="154" fill="currentColor" font-size="12" font-weight="700">Agustus</text>
+          </svg>
+        `
+      },
+      {
+        title: 'Barang Bukti #3: Kode Himpunan Pasangan Berurutan',
+        type: 'Pasangan Berurutan',
+        context: 'Diketahui relasi dari himpunan P = {1, 2, 3, 4} ke himpunan Q = {a, b, c, d}.',
+        isFunction: false,
+        reasons: [
+          'Anggota domain "4" tidak memiliki pasangan di himpunan Q.',
+          'Anggota domain "2" muncul dua kali sebagai koordinat pertama.',
+          'Semua anggota domain sudah berpasangan tepat satu.'
+        ],
+        correctReasonIdx: 0,
+        explanation: 'Himpunan P memiliki anggota {1, 2, 3, 4}, tetapi pada pasangan berurutan hanya muncul 1, 2, dan 3. Anggota domain "4" tidak punya pasangan!',
+        renderVisual: () => `
+          <div style="text-align:center; padding: 18px;">
+            <div style="font-size:0.84rem; color:var(--text-muted); margin-bottom:10px;">Domain P = { 1, 2, 3, 4 }</div>
+            <div class="mono" style="font-size:1.05rem; font-weight:700; padding:16px; border-radius:12px; background:var(--bg-surface); border:1.5px solid var(--accent-indigo);">
+              R = { (1, a), (2, b), (3, c) }
+            </div>
+          </div>
+        `
+      },
+      {
+        title: 'Barang Bukti #4: Jejak Koordinat Kartesius',
+        type: 'Diagram Kartesius',
+        context: 'Relasi dari A = {1, 2, 3} (sumbu mendatar) ke B = {2, 4, 6} (sumbu tegak).',
+        isFunction: false,
+        reasons: [
+          'Pada garis tegak x = 2 terdapat dua titik koordinat sekaligus.',
+          'Titik-titiknya tidak membentuk garis lurus miring.',
+          'Setiap nilai x pada sumbu mendatar hanya punya satu titik.'
+        ],
+        correctReasonIdx: 0,
+        explanation: 'Jika ditarik garis vertikal pada x = 2, terdapat dua titik yaitu (2, 2) dan (2, 6). Artinya anggota domain 2 memiliki dua pasangan!',
+        renderVisual: () => `
+          <svg viewBox="0 0 300 210" width="100%" height="200">
+            <line x1="60" y1="20" x2="60" y2="175" stroke="currentColor" stroke-width="2"/>
+            <line x1="50" y1="165" x2="265" y2="165" stroke="currentColor" stroke-width="2"/>
+            <line x1="170" y1="25" x2="170" y2="165" stroke="#f43f5e" stroke-width="1.5" stroke-dasharray="4,3"/>
+            <text x="115" y="185" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">1</text>
+            <text x="170" y="185" text-anchor="middle" fill="#f43f5e" font-size="12" font-weight="800">2</text>
+            <text x="225" y="185" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">3</text>
+            <text x="45" y="130" text-anchor="end" fill="currentColor" font-size="12" font-weight="700">2</text>
+            <text x="45" y="90" text-anchor="end" fill="currentColor" font-size="12" font-weight="700">4</text>
+            <text x="45" y="50" text-anchor="end" fill="currentColor" font-size="12" font-weight="700">6</text>
+            <circle cx="115" cy="90" r="6" fill="#6366f1"/>
+            <circle cx="170" cy="130" r="6.5" fill="#f43f5e"/>
+            <circle cx="170" cy="50" r="6.5" fill="#f43f5e"/>
+            <circle cx="225" cy="90" r="6" fill="#6366f1"/>
+          </svg>
+        `
+      },
+      {
+        title: 'Barang Bukti #5: Relasi Kuadrat Sempurna',
+        type: 'Pasangan Berurutan',
+        context: 'Diketahui himpunan A = {-2, -1, 1, 2} dan B = {1, 4}.',
+        isFunction: true,
+        reasons: [
+          'Setiap anggota A dipasangkan dengan tepat satu anggota B.',
+          'Bukan fungsi karena angka 4 dan 1 dipakai dua kali.',
+          'Bukan fungsi karena ada bilangan negatif di domain.'
+        ],
+        correctReasonIdx: 0,
+        explanation: 'Tepat! Anggota domain -2, -1, 1, dan 2 masing-masing hanya muncul SATU kali sebagai anggota pertama pasangan berurutan.',
+        renderVisual: () => `
+          <div style="text-align:center; padding: 18px;">
+            <div style="font-size:0.84rem; color:var(--text-muted); margin-bottom:10px;">Domain A = { -2, -1, 1, 2 }</div>
+            <div class="mono" style="font-size:0.98rem; font-weight:700; padding:16px; border-radius:12px; background:var(--bg-surface); border:1.5px solid var(--accent-emerald);">
+              R = { (-2, 4), (-1, 1), (1, 1), (2, 4) }
+            </div>
+          </div>
+        `
+      },
+      {
+        title: 'Barang Bukti #6: Grafik Kartesius Linear',
+        type: 'Diagram Kartesius',
+        context: 'Relasi dari X = {1, 2, 3, 4} ke Y = {1, 2, 3, 4}.',
+        isFunction: true,
+        reasons: [
+          'Setiap nilai X pada sumbu mendatar memiliki tepat satu titik pada sumbu tegak.',
+          'Bukan fungsi karena titiknya naik secara diagonal.',
+          'Bukan fungsi karena tidak ada titik yang sejajar mendatar.'
+        ],
+        correctReasonIdx: 0,
+        explanation: 'Benar sekali! Setiap anggota X (1, 2, 3, dan 4) memiliki tepat satu pasangan di Y. Bahkan relasi ini merupakan Korespondensi Satu-Satu!',
+        renderVisual: () => `
+          <svg viewBox="0 0 300 210" width="100%" height="200">
+            <line x1="55" y1="18" x2="55" y2="175" stroke="currentColor" stroke-width="2"/>
+            <line x1="45" y1="165" x2="270" y2="165" stroke="currentColor" stroke-width="2"/>
+            <text x="100" y="185" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">1</text>
+            <text x="145" y="185" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">2</text>
+            <text x="190" y="185" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">3</text>
+            <text x="235" y="185" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">4</text>
+            <text x="42" y="138" text-anchor="end" fill="currentColor" font-size="12" font-weight="700">1</text>
+            <text x="42" y="106" text-anchor="end" fill="currentColor" font-size="12" font-weight="700">2</text>
+            <text x="42" y="74" text-anchor="end" fill="currentColor" font-size="12" font-weight="700">3</text>
+            <text x="42" y="42" text-anchor="end" fill="currentColor" font-size="12" font-weight="700">4</text>
+            <circle cx="100" cy="138" r="6" fill="#10b981"/>
+            <circle cx="145" cy="106" r="6" fill="#10b981"/>
+            <circle cx="190" cy="74" r="6" fill="#10b981"/>
+            <circle cx="235" cy="42" r="6" fill="#10b981"/>
+          </svg>
+        `
+      }
+    ];
+
+    let detChosenVerdict = null;
+    let detChosenReasonIdx = null;
+    let detCaseLocked = false;
+
+    function renderDetectiveCase() {
+      const idx = state.cp4.currentCase;
+      const c = detectiveCases[idx];
+      detChosenVerdict = null;
+      detChosenReasonIdx = null;
+      detCaseLocked = false;
+
+      const solvedCount = state.cp4.solvedCases.filter(Boolean).length;
+      document.getElementById('det-case-indicator').textContent = `Kasus ${idx + 1} dari ${detectiveCases.length}`;
+      document.getElementById('det-score').textContent = state.cp4.score;
+      document.getElementById('det-streak').textContent = state.cp4.streak;
+      document.getElementById('det-solved').textContent = solvedCount;
+
+      document.getElementById('det-evidence-title').textContent = c.title;
+      document.getElementById('det-evidence-type').textContent = c.type;
+      document.getElementById('det-evidence-context').textContent = c.context;
+      document.getElementById('det-evidence-visual').innerHTML = c.renderVisual();
+
+      document.getElementById('det-btn-yes').classList.remove('selected');
+      document.getElementById('det-btn-no').classList.remove('selected');
+      document.getElementById('det-feedback-box').innerHTML = '';
+      document.getElementById('det-submit-btn').style.display = 'inline-flex';
+      document.getElementById('det-next-btn').style.display = 'none';
+
+      const reasonsContainer = document.getElementById('det-reasons-list');
+      reasonsContainer.innerHTML = '';
+      c.reasons.forEach((reasonText, rIdx) => {
+        const btn = document.createElement('button');
+        btn.className = 'opt-btn';
+        btn.textContent = reasonText;
+        btn.onclick = () => {
+          if (detCaseLocked) return;
+          detChosenReasonIdx = rIdx;
+          reasonsContainer.querySelectorAll('.opt-btn').forEach((b, i) => {
+            b.style.borderColor = i === rIdx ? 'var(--accent-indigo)' : 'var(--border-color)';
+            b.style.background = i === rIdx ? 'var(--accent-indigo-soft)' : 'var(--bg-surface-2)';
+          });
+        };
+        reasonsContainer.appendChild(btn);
+      });
+    }
+
+    function selectDetectiveVerdict(val) {
+      if (detCaseLocked) return;
+      detChosenVerdict = val;
+      document.getElementById('det-btn-yes').classList.toggle('selected', val === true);
+      document.getElementById('det-btn-no').classList.toggle('selected', val === false);
+    }
+
+    function submitDetectiveCase() {
+      const fb = document.getElementById('det-feedback-box');
+      if (detChosenVerdict === null || detChosenReasonIdx === null) {
+        fb.innerHTML = `<div class="feedback-msg feedback-err">⚠️ Lengkapi Langkah 1 (pilih Fungsi / Bukan Fungsi) dan Langkah 2 (pilih alasannya) terlebih dahulu!</div>`;
+        return;
+      }
+
+      const idx = state.cp4.currentCase;
+      const c = detectiveCases[idx];
+      const isRight = detChosenVerdict === c.isFunction && detChosenReasonIdx === c.correctReasonIdx;
+      detCaseLocked = true;
+
+      if (isRight) {
+        if (!state.cp4.solvedCases[idx]) {
+          state.cp4.streak += 1;
+          state.cp4.score += 100 + (state.cp4.streak > 1 ? 20 : 0);
+          state.cp4.solvedCases[idx] = true;
+        }
+        fb.innerHTML = `<div class="feedback-msg feedback-ok">🕵️‍♂️ Analisis Akurat! (+100 Poin) ${c.explanation}</div>`;
+      } else {
+        state.cp4.streak = 0;
+        fb.innerHTML = `<div class="feedback-msg feedback-err">🔍 Kurang Tepat. Jawaban yang benar: <strong>${c.isFunction ? 'FUNGSI' : 'BUKAN FUNGSI'}</strong>. ${c.explanation}</div>`;
+      }
+
+      const solvedCount = state.cp4.solvedCases.filter(Boolean).length;
+      document.getElementById('det-score').textContent = state.cp4.score;
+      document.getElementById('det-streak').textContent = state.cp4.streak;
+      document.getElementById('det-solved').textContent = solvedCount;
+
+      document.getElementById('det-submit-btn').style.display = 'none';
+      const nextBtn = document.getElementById('det-next-btn');
+      nextBtn.style.display = 'inline-flex';
+      nextBtn.textContent = idx < detectiveCases.length - 1 ? 'Kasus Berikutnya →' : 'Ulangi dari Kasus 1 ↻';
+
+      if (solvedCount >= 4) {
+        markCheckpointComplete(4);
+      } else {
+        saveState();
+      }
+    }
+
+    function nextDetectiveCase() {
+      state.cp4.currentCase = (state.cp4.currentCase + 1) % detectiveCases.length;
+      saveState();
+      renderDetectiveCase();
+    }
+
+    /* ==========================================================================
+       7. CHECKPOINT 5: LATIHAN BERJENJANG & REFLEKSI 1 KALIMAT
+       ========================================================================== */
+    const practiceQuestions = [
+      {
+        level: 'Level 1 • Pemahaman Konsep Dasar',
+        question: 'Pernyataan manakah yang paling tepat menjelaskan hubungan antara Relasi dan Fungsi?',
+        options: [
+          'Setiap relasi pasti merupakan fungsi, tetapi tidak setiap fungsi adalah relasi.',
+          'Setiap fungsi pasti merupakan relasi, tetapi tidak setiap relasi adalah fungsi.',
+          'Relasi dan fungsi adalah dua konsep yang sama sekali tidak berhubungan.'
+        ],
+        correct: 1,
+        explanation: 'Fungsi adalah relasi khusus yang memiliki syarat tambahan (setiap anggota domain berpasangan tepat satu). Jadi, semua fungsi adalah relasi, namun relasi yang domainnya bercabang atau kosong bukan fungsi.'
+      },
+      {
+        level: 'Level 2 • Membaca Tiga Representasi & Range',
+        question: 'Diketahui relasi dari A = {2, 3, 5} ke B = {4, 6, 9, 10, 12} dinyatakan dengan himpunan pasangan berurutan {(2, 4), (3, 9), (5, 10)}. Manakah himpunan Range (daerah hasil) dari relasi tersebut?',
+        options: [
+          '{2, 3, 5}',
+          '{4, 6, 9, 10, 12}',
+          '{4, 9, 10}'
+        ],
+        correct: 2,
+        explanation: 'Range adalah anggota daerah kawan (B) yang memiliki pasangan. Dari pasangan berurutan tersebut, anggota kedua (y) yang muncul adalah 4, 9, dan 10.'
+      },
+      {
+        level: 'Level 3 • Analisis Syarat Fungsi',
+        question: 'Diketahui P = {1, 2, 3} dan Q = {a, b, c}. Himpunan pasangan berurutan manakah yang merupakan FUNGSI dari P ke Q?',
+        options: [
+          '{(1, a), (2, a), (3, a)}',
+          '{(1, a), (1, b), (2, c), (3, a)}',
+          '{(1, b), (2, c)}'
+        ],
+        correct: 0,
+        explanation: 'Pada pilihan pertama {(1, a), (2, a), (3, a)}, setiap anggota P (1, 2, dan 3) muncul tepat satu kali sebagai anggota pertama. Pilihan kedua salah karena 1 bercabang, dan pilihan ketiga salah karena 3 tidak punya pasangan.'
+      },
+      {
+        level: 'Level 4 • Penalaran Kasus Kontekstual',
+        question: 'Dalam sistem presensi digital SMP Nusantara, setiap NISN (Nomor Induk Siswa Nasional) dipasangkan dengan Nama Siswa pemiliknya. Relasi dari himpunan NISN ke himpunan Nama Siswa termasuk...',
+        options: [
+          'Bukan fungsi, karena banyak siswa berada di kelas yang sama.',
+          'Fungsi biasa yang bukan korespondensi satu-satu.',
+          'Fungsi yang sekaligus merupakan Korespondensi Satu-Satu.'
+        ],
+        correct: 2,
+        explanation: 'Setiap satu NISN dimiliki oleh tepat satu siswa, dan setiap satu siswa memiliki tepat satu NISN yang unik. Karena berpasangan 1-ke-1 di kedua arah, relasi ini adalah Korespondensi Satu-Satu!'
+      }
+    ];
+
+    function renderPracticeQuestions() {
+      const container = document.getElementById('practice-questions-container');
+      container.innerHTML = '';
+
+      practiceQuestions.forEach((item, qIdx) => {
+        const savedAns = state.cp5.answers[qIdx];
+        const card = document.createElement('div');
+        card.className = 'practice-item';
+
+        let optionsHtml = '';
+        item.options.forEach((opt, oIdx) => {
+          let cls = 'opt-btn';
+          if (savedAns !== null) {
+            if (oIdx === item.correct) cls += ' correct';
+            else if (oIdx === savedAns) cls += ' wrong';
+          }
+          optionsHtml += `<button class="${cls}" onclick="answerPracticeQuestion(${qIdx}, ${oIdx})">${opt}</button>`;
+        });
+
+        card.innerHTML = `
+          <span class="level-badge">${item.level}</span>
+          <p style="font-size:0.95rem; font-weight:700; margin-bottom:10px;">${qIdx + 1}. ${item.question}</p>
+          <div class="option-grid">${optionsHtml}</div>
+          <div class="explanation-box ${savedAns !== null ? 'visible' : ''}">
+            <strong>Pembahasan:</strong> ${item.explanation}
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function answerPracticeQuestion(qIdx, oIdx) {
+      state.cp5.answers[qIdx] = oIdx;
+      saveState();
+      renderPracticeQuestions();
+      checkCp5Completion();
+      updateCertificateUI();
+    }
+
+    function saveReflectionAndComplete() {
+      const nameVal = document.getElementById('student-name-input').value.trim();
+      const refVal = document.getElementById('reflection-input').value.trim();
+      const fb = document.getElementById('reflection-fb');
+
+      if (refVal.length < 10) {
+        fb.innerHTML = `<div class="feedback-msg feedback-err">✍️ Tuliskan refleksimu minimal dalam satu kalimat utuh (minimal 10 karakter) sebelum menyimpan.</div>`;
+        return;
+      }
+
+      state.cp5.studentName = nameVal || 'Siswa SMP Kelas 8';
+      state.cp5.reflection = refVal;
+      saveState();
+
+      fb.innerHTML = `<div class="feedback-msg feedback-ok">✅ Refleksi berhasil disimpan ke Kartu Ringkasan Belajar Mandiri di bawah!</div>`;
+      checkCp5Completion();
+      updateCertificateUI();
+    }
+
+    function checkCp5Completion() {
+      const allAnswered = state.cp5.answers.every(a => a !== null);
+      const hasReflection = state.cp5.reflection.trim().length >= 10;
+      if (allAnswered && hasReflection) {
+        markCheckpointComplete(5);
+      }
+    }
+
+    function updateCertificateUI() {
+      const completedCount = Object.values(state.completedSteps).filter(Boolean).length;
+      const pct = Math.round((completedCount / 5) * 100);
+      const correctPractice = state.cp5.answers.filter((ans, idx) => ans === practiceQuestions[idx].correct).length;
+      const labDone = Object.values(state.cp3.missions).filter(Boolean).length;
+
+      document.getElementById('cert-student-name').textContent = state.cp5.studentName || 'Siswa SMP Kelas 8';
+      document.getElementById('cert-progress').textContent = `${pct}%`;
+      document.getElementById('cert-detective-score').textContent = `${state.cp4.score} Poin`;
+      document.getElementById('cert-practice-score').textContent = `${correctPractice} / 4 Benar`;
+      document.getElementById('cert-lab-missions').textContent = `${labDone} / 3 Misi`;
+
+      if (state.cp5.reflection) {
+        document.getElementById('cert-reflection-quote').textContent = `"${state.cp5.reflection}"`;
+      } else {
+        document.getElementById('cert-reflection-quote').textContent = '"Belum ada refleksi yang disimpan. Tuliskan refleksi 1 kalimatmu di atas."';
+      }
+    }
+
+    /* ==========================================================================
+       8. INITIALIZATION ON WINDOW LOAD
+       ========================================================================== */
+    function initAllModules() {
+      applyTheme(state.theme);
+      updateGlobalProgressUI();
+
+      // CP1 Init
+      selectCp1Preset(state.cp1.preset);
+      const qcCount = (state.cp1.q1Correct ? 1 : 0) + (state.cp1.q2Correct ? 1 : 0);
+      document.getElementById('cp1-qc-status').textContent = `${qcCount}/2 Terjawab Benar`;
+
+      // CP2 Init
+      setDkrHighlight(state.cp2.highlight);
+      generateDkrChallenge();
+
+      // CP3 Init
+      renderLab();
+
+      // CP4 Init
+      renderDetectiveCase();
+
+      // CP5 Init
+      renderPracticeQuestions();
+      document.getElementById('student-name-input').value = state.cp5.studentName || '';
+      document.getElementById('reflection-input').value = state.cp5.reflection || '';
+      updateCertificateUI();
+
+      // Go to saved step
+      goToCheckpoint(state.currentStep || 1);
+    }
+
+    window.addEventListener('DOMContentLoaded', initAllModules);
+  </script>
+
+  <script>
+  /* ===== Penghubung antar-modul (standalone & di dalam hub) ===== */
+  (function(){
+    var MOD=1,FILES={0:'index.html',1:'modul-1.html',2:'modul-2.html',3:'modul-3.html'},KEYS={"1": "numa_relasi_fungsi_bagian1_v1", "2": "numa_relasi_fungsi_bagian2_v1", "3": "numa_relasi_fungsi_bagian3_v1"},inHub=false;
+    try{inHub=window.parent&&window.parent!==window}catch(e){}
+    if(inHub)document.documentElement.classList.add('in-hub');
+    window.numaGoModule=function(n){if(inHub){parent.postMessage({numa:true,type:'goto',module:n},'*')}else{location.href=FILES[n]}};
+    function doneOf(n){try{var r=localStorage.getItem(KEYS[n]);if(!r)return 0;return Object.values(JSON.parse(r).completedSteps||{}).filter(Boolean).length}catch(e){return 0}}
+    function refresh(){[1,2,3].forEach(function(n){var el=document.querySelector('.mod-link[data-mod="'+n+'"] .mod-prog');if(el)el.textContent=doneOf(n)+'/5'})}
+    function report(){refresh();if(!inHub)return;try{parent.postMessage({numa:true,type:'progress',module:MOD,done:Object.values(state.completedSteps).filter(Boolean).length,theme:state.theme},'*')}catch(e){}}
+    document.querySelectorAll('[data-mod]').forEach(function(el){el.addEventListener('click',function(e){e.preventDefault();numaGoModule(+el.dataset.mod)})});
+    var home=document.getElementById('mf-home');if(home&&!inHub){home.textContent='↺ Kembali ke Bagian 1';home.dataset.mod='1'}
+    var _save=saveState;saveState=function(){_save.apply(this,arguments);report()};
+    window.addEventListener('message',function(e){var d=e.data;if(d&&d.numa&&d.type==='theme'&&(d.theme==='dark'||d.theme==='light')&&state.theme!==d.theme)applyTheme(d.theme)});
+    report();
+  })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,2668 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NŪMA (Numen Number) — Algebra | Modul Relasi &amp; Fungsi (Bagian 3)</title>
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & PALET WARNA (Indigo - Emerald - Amber)
+       ========================================================================== */
+    :root {
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+
+      /* Light Theme */
+      --bg-app: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-surface-2: #f1f5f9;
+      --bg-surface-3: #e2e8f0;
+      --border-color: #cbd5e1;
+      --border-subtle: #e2e8f0;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+
+      --indigo: #4f46e5;
+      --indigo-bright: #4338ca;
+      --indigo-soft: rgba(79, 70, 229, 0.11);
+
+      --emerald: #059669;
+      --emerald-bright: #047857;
+      --emerald-soft: rgba(5, 150, 105, 0.12);
+
+      --amber: #d97706;
+      --amber-soft: rgba(217, 119, 6, 0.12);
+
+      --rose: #e11d48;
+      --rose-soft: rgba(225, 29, 72, 0.11);
+
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 6px 16px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 14px 32px rgba(15, 23, 42, 0.12);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+    }
+
+    html.dark {
+      /* Dark Theme */
+      --bg-app: #090d16;
+      --bg-surface: #111827;
+      --bg-surface-2: #1e293b;
+      --bg-surface-3: #334155;
+      --border-color: #334155;
+      --border-subtle: #1e293b;
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+
+      --indigo: #6366f1;
+      --indigo-bright: #818cf8;
+      --indigo-soft: rgba(99, 102, 241, 0.17);
+
+      --emerald: #10b981;
+      --emerald-bright: #34d399;
+      --emerald-soft: rgba(16, 185, 129, 0.16);
+
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.16);
+
+      --rose: #fb7185;
+      --rose-soft: rgba(251, 113, 133, 0.16);
+
+      --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 8px 20px rgba(0, 0, 0, 0.45);
+      --shadow-lg: 0 16px 36px rgba(0, 0, 0, 0.6);
+    }
+
+    /* ==========================================================================
+       2. RESET & BASE STYLES
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-app);
+      color: var(--text-primary);
+      line-height: 1.62;
+      min-height: 100vh;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    .mono { font-family: var(--font-mono); }
+
+    /* ==========================================================================
+       3. HEADER STICKY & STEPPER NAVIGATION
+       ========================================================================== */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 14px 20px;
+    }
+
+    .brand-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .brand-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, var(--indigo), var(--emerald), var(--amber));
+      color: #fff;
+      font-weight: 800;
+      font-size: 1.15rem;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 14px rgba(99, 102, 241, 0.35);
+    }
+
+    .brand-title {
+      font-size: 1.06rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+
+    .brand-subtitle {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .pill-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: var(--indigo-soft);
+      color: var(--indigo-bright);
+    }
+
+    .pill-emerald {
+      background: var(--emerald-soft);
+      color: var(--emerald-bright);
+    }
+
+    .pill-amber {
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .progress-widget {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg-surface-2);
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-color);
+    }
+
+    .progress-track {
+      width: 88px;
+      height: 8px;
+      background: var(--bg-surface-3);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--indigo), var(--emerald), var(--amber));
+      border-radius: 999px;
+      transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .progress-text {
+      font-size: 0.78rem;
+      font-weight: 700;
+      font-family: var(--font-mono);
+      color: var(--emerald-bright);
+    }
+
+    .icon-btn {
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-color);
+      font-size: 0.8rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.18s ease;
+    }
+
+    .icon-btn:hover {
+      background: var(--bg-surface-3);
+      transform: translateY(-1px);
+    }
+
+    .stepper-nav {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+    }
+
+    @media (max-width: 920px) {
+      .stepper-nav { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 520px) {
+      .stepper-nav { grid-template-columns: 1fr; }
+    }
+
+    .step-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface-2);
+      border: 1.5px solid transparent;
+      text-align: left;
+      transition: all 0.2s ease;
+    }
+
+    .step-btn:hover {
+      border-color: var(--border-color);
+      background: var(--bg-surface-3);
+    }
+
+    .step-btn.active {
+      background: var(--indigo-soft);
+      border-color: var(--indigo);
+    }
+
+    .step-btn.completed .step-num {
+      background: var(--emerald);
+      color: #fff;
+    }
+
+    .step-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--bg-surface-3);
+      color: var(--text-primary);
+      font-size: 0.78rem;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .step-btn.active .step-num {
+      background: var(--indigo);
+      color: #fff;
+    }
+
+    .step-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .step-time {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       4. COMMON LAYOUT, CARDS & CONTROLS
+       ========================================================================== */
+    .main-container {
+      max-width: 1240px;
+      margin: 24px auto 64px;
+      padding: 0 20px;
+    }
+
+    .cp-section {
+      display: none;
+      animation: fadeSlideIn 0.3s ease forwards;
+    }
+
+    .cp-section.active {
+      display: block;
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .cp-hero {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .cpa-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      background: var(--emerald-soft);
+      color: var(--emerald-bright);
+      margin-bottom: 8px;
+    }
+
+    .cp-title {
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    .cp-desc {
+      color: var(--text-secondary);
+      max-width: 840px;
+      font-size: 0.94rem;
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .card-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      background: var(--indigo);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.18s ease;
+      box-shadow: 0 3px 10px rgba(99, 102, 241, 0.3);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .btn-emerald {
+      background: var(--emerald);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.18s ease;
+      box-shadow: 0 3px 10px rgba(16, 185, 129, 0.28);
+    }
+
+    .btn-emerald:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--bg-surface-2);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+      font-weight: 600;
+      font-size: 0.84rem;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.18s ease;
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-surface-3);
+    }
+
+    .btn-secondary.active-toggle {
+      background: var(--indigo);
+      color: #fff;
+      border-color: var(--indigo);
+    }
+
+    .text-input {
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface-2);
+      border: 1.5px solid var(--border-color);
+      font-size: 0.92rem;
+      transition: border-color 0.15s ease;
+    }
+
+    .text-input:focus {
+      outline: none;
+      border-color: var(--indigo);
+    }
+
+    .svg-box {
+      width: 100%;
+      background: var(--bg-surface-2);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .feedback-msg {
+      margin-top: 12px;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .feedback-ok {
+      background: var(--emerald-soft);
+      color: var(--emerald-bright);
+      border: 1px solid var(--emerald);
+    }
+
+    .feedback-err {
+      background: var(--rose-soft);
+      color: var(--rose);
+      border: 1px solid var(--rose);
+    }
+
+    .nav-footer-bar {
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .opt-btn {
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface-2);
+      border: 1.5px solid var(--border-color);
+      text-align: left;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: all 0.15s ease;
+    }
+
+    .opt-btn:hover {
+      border-color: var(--indigo);
+      background: var(--indigo-soft);
+    }
+
+    .opt-btn.selected {
+      border-color: var(--indigo);
+      background: var(--indigo-soft);
+      color: var(--indigo-bright);
+      font-weight: 700;
+    }
+
+    .opt-btn.correct {
+      background: var(--emerald-soft);
+      border-color: var(--emerald);
+      color: var(--emerald-bright);
+      font-weight: 700;
+    }
+
+    .opt-btn.wrong {
+      background: var(--rose-soft);
+      border-color: var(--rose);
+      color: var(--rose);
+    }
+
+    /* ==========================================================================
+       5. CHECKPOINT 1: TABEL INPUT-OUTPUT KE BIDANG KARTESIUS
+       ========================================================================== */
+    .preset-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .cp1-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 920px) {
+      .cp1-grid { grid-template-columns: 1fr; }
+    }
+
+    .coord-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    .coord-table th {
+      padding: 9px 10px;
+      background: var(--bg-surface-2);
+      text-align: center;
+      font-weight: 700;
+      border-bottom: 1.5px solid var(--border-color);
+    }
+
+    .coord-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border-subtle);
+      text-align: center;
+      font-family: var(--font-mono);
+    }
+
+    .y-cell-input {
+      width: 72px;
+      padding: 6px 8px;
+      text-align: center;
+      border-radius: 8px;
+      background: var(--bg-surface-2);
+      border: 1.5px solid var(--border-color);
+      font-family: var(--font-mono);
+      font-weight: 700;
+    }
+
+    .y-cell-input.valid {
+      border-color: var(--emerald);
+      background: var(--emerald-soft);
+      color: var(--emerald-bright);
+    }
+
+    .y-cell-input.invalid {
+      border-color: var(--rose);
+      background: var(--rose-soft);
+    }
+
+    @keyframes popDot {
+      0% { transform: scale(0); opacity: 0; }
+      75% { transform: scale(1.25); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .plotted-dot {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: popDot 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* ==========================================================================
+       6. CHECKPOINT 2: EKSPLORATOR PERUBAHAN GRAFIK f(x) = ax + b
+       ========================================================================== */
+    .cp2-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 940px) {
+      .cp2-grid { grid-template-columns: 1fr; }
+    }
+
+    .slider-control-card {
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .slider-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .stepper-mini-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mini-step-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+    }
+
+    .mini-step-btn:hover {
+      border-color: var(--indigo);
+      color: var(--indigo-bright);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--indigo);
+      cursor: pointer;
+    }
+
+    .slope-indicator-box {
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface-2);
+      border-left: 4px solid var(--indigo);
+      font-size: 0.88rem;
+      margin-bottom: 14px;
+    }
+
+    .mission-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-color);
+      font-size: 0.85rem;
+      margin-bottom: 8px;
+    }
+
+    .mission-card.done {
+      border-color: var(--emerald);
+      background: var(--emerald-soft);
+    }
+
+    /* ==========================================================================
+       7. CHECKPOINT 3: SIMULATOR PEMODELAN MASALAH SEHARI-HARI
+       ========================================================================== */
+    .cp3-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 940px) {
+      .cp3-layout { grid-template-columns: 1fr; }
+    }
+
+    .formula-builder-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding: 14px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface-2);
+      border: 1.5px solid var(--border-color);
+      margin: 12px 0;
+    }
+
+    /* ==========================================================================
+       8. CHECKPOINT 4: ASESMEN LITERASI NUMERASI (GAYA AKM)
+       ========================================================================== */
+    .stimulus-box {
+      background: linear-gradient(145deg, var(--bg-surface), var(--bg-surface-2));
+      border: 1.5px solid var(--indigo);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .stimulus-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 18px;
+      align-items: center;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 880px) {
+      .stimulus-grid { grid-template-columns: 1fr; }
+    }
+
+    .akm-question-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    .tf-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 0.88rem;
+    }
+
+    .tf-table th, .tf-table td {
+      padding: 10px;
+      border: 1px solid var(--border-color);
+    }
+
+    .tf-table th {
+      background: var(--bg-surface-2);
+    }
+
+    .tf-btn {
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1.5px solid var(--border-color);
+      background: var(--bg-surface-2);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .tf-btn.active {
+      border-color: var(--indigo);
+      background: var(--indigo);
+      color: #fff;
+    }
+
+    .akm-explanation {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface-2);
+      border-left: 4px solid var(--emerald);
+      font-size: 0.88rem;
+      display: none;
+    }
+
+    .akm-explanation.visible {
+      display: block;
+    }
+
+    /* ==========================================================================
+       9. CHECKPOINT 5: RANGKUMAN TERPADU & SERTIFIKAT CETAK
+       ========================================================================== */
+    .summary-trilogy-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    @media (max-width: 880px) {
+      .summary-trilogy-grid { grid-template-columns: 1fr; }
+    }
+
+    .trilogy-card {
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 18px;
+    }
+
+    .trilogy-card ul {
+      padding-left: 18px;
+      margin-top: 8px;
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+
+    .trilogy-card li {
+      margin-bottom: 6px;
+    }
+
+    .certificate-card {
+      margin-top: 24px;
+      padding: 28px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(145deg, var(--bg-surface), var(--bg-surface-2));
+      border: 2px solid var(--emerald);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .cert-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 12px;
+      border-bottom: 1.5px dashed var(--border-color);
+      padding-bottom: 16px;
+      margin-bottom: 16px;
+    }
+
+    .cert-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin: 16px 0;
+    }
+
+    .cert-stat-box {
+      background: var(--bg-surface);
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+    }
+
+    /* Custom Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 13, 22, 0.75);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      max-width: 420px;
+      width: 100%;
+      padding: 22px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    @media print {
+      body * { visibility: hidden; }
+      #certificate-printable, #certificate-printable * { visibility: visible; }
+      #certificate-printable {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        border: 2px solid #059669;
+        background: #ffffff !important;
+        color: #0f172a !important;
+      }
+      .no-print { display: none !important; }
+    }
+  
+    /* ===== Navigasi antar-modul ===== */
+    .mod-switch{display:flex;gap:8px;margin-top:12px;overflow-x:auto;padding-bottom:2px}
+    .mod-link{display:flex;align-items:center;gap:8px;padding:7px 12px;border-radius:999px;border:1px solid var(--border-color,#334155);background:var(--bg-surface-2,#1e293b);color:var(--text-secondary,#cbd5e1);font-size:.78rem;font-weight:700;text-decoration:none;white-space:nowrap}
+    .mod-link:hover{border-color:var(--accent-indigo,#6366f1)}
+    .mod-link.current{border-color:var(--accent-indigo,#6366f1);color:var(--text-primary,#f8fafc);background:var(--accent-indigo-soft,rgba(99,102,241,.16))}
+    .mod-prog{font-family:var(--font-mono,monospace);font-size:.7rem;opacity:.8}
+    .in-hub .mod-switch{display:none}
+    .module-footer{margin-top:28px;padding:18px;border:1px dashed var(--border-color,#334155);border-radius:14px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+    .module-footer .mf-text{font-size:.84rem;color:var(--text-secondary,#cbd5e1);font-weight:600}
+    @media print{.module-footer,.mod-switch{display:none!important}}
+  </style>
+</head>
+<body>
+
+  <!-- =====================================================================
+       HEADER STICKY & 5-CHECKPOINT STEPPER
+       ===================================================================== -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-row">
+        <div class="brand-info">
+          <div class="brand-badge">NŪ</div>
+          <div>
+            <h1 class="brand-title">NŪMA (Numen Number) — Algebra | Modul Relasi &amp; Fungsi (Bagian 3)</h1>
+            <div class="brand-subtitle">
+              <span>Oleh: <strong>Lusia Adven Ningrum</strong></span>
+              <span>•</span>
+              <span class="pill-tag">SMP Kelas 8 • CPA &amp; Kurikulum Merdeka</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="header-controls">
+          <div class="progress-widget" title="Progres belajar otomatis tersimpan">
+            <span style="font-size: 0.76rem; font-weight: 700; color: var(--text-secondary);">Progres</span>
+            <div class="progress-track">
+              <div class="progress-fill" id="global-progress-fill"></div>
+            </div>
+            <span class="progress-text" id="global-progress-text">0%</span>
+          </div>
+          <button class="icon-btn" id="theme-toggle-btn" aria-label="Ganti Tema Tampilan">
+            <span id="theme-icon">☀️</span> <span id="theme-label">Mode Terang</span>
+          </button>
+          <button class="icon-btn" id="reset-progress-btn" title="Atur Ulang Semua Progres">
+            ↺ Reset
+          </button>
+        </div>
+      </div>
+
+      <!-- 5-Checkpoint Stepper -->
+      <div class="mod-switch" id="mod-switch" aria-label="Pindah bagian modul">
+        <a class="mod-link" data-mod="1" href="modul-1.html"><span>Bagian 1 • Relasi & Fungsi</span><span class="mod-prog">0/5</span></a>
+        <a class="mod-link" data-mod="2" href="modul-2.html"><span>Bagian 2 • Mesin & Notasi f(x)</span><span class="mod-prog">0/5</span></a>
+        <a class="mod-link current" data-mod="3" href="modul-3.html"><span>Bagian 3 • Grafik & Pemodelan</span><span class="mod-prog">0/5</span></a>
+      </div>
+
+      <nav class="stepper-nav" aria-label="Navigasi Checkpoint">
+        <button class="step-btn active" data-step="1" onclick="goToCheckpoint(1)">
+          <span class="step-num" id="step-num-1">1</span>
+          <div>
+            <div class="step-label">Tabel ke Kartesius</div>
+            <div class="step-time">Concrete → Pictorial • 15 mnt</div>
+          </div>
+        </button>
+        <button class="step-btn" data-step="2" onclick="goToCheckpoint(2)">
+          <span class="step-num" id="step-num-2">2</span>
+          <div>
+            <div class="step-label">Eksplorator f(x)=ax+b</div>
+            <div class="step-time">Gradien &amp; Potong-Y • 20 mnt</div>
+          </div>
+        </button>
+        <button class="step-btn" data-step="3" onclick="goToCheckpoint(3)">
+          <span class="step-num" id="step-num-3">3</span>
+          <div>
+            <div class="step-label">Pemodelan Nyata</div>
+            <div class="step-time">3 Skenario Remaja • 20 mnt</div>
+          </div>
+        </button>
+        <button class="step-btn" data-step="4" onclick="goToCheckpoint(4)">
+          <span class="step-num" id="step-num-4">4</span>
+          <div>
+            <div class="step-label">Literasi Numerasi</div>
+            <div class="step-time">5 Soal Gaya AKM • 20 mnt</div>
+          </div>
+        </button>
+        <button class="step-btn" data-step="5" onclick="goToCheckpoint(5)">
+          <span class="step-num" id="step-num-5">5</span>
+          <div>
+            <div class="step-label">Rangkuman &amp; Sertifikat</div>
+            <div class="step-time">Bagian 1–3 Utuh • 10 mnt</div>
+          </div>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-container">
+
+    <!-- ===================================================================
+         CHECKPOINT 1: JEMBATAN TABEL INPUT-OUTPUT KE BIDANG KARTESIUS
+         =================================================================== -->
+    <section id="cp-1" class="cp-section active">
+      <div class="cp-hero">
+        <div class="cpa-badge">Checkpoint 1 • Concrete → Pictorial (~15 Menit)</div>
+        <h2 class="cp-title">Jembatan Tabel Input–Output ke Bidang Kartesius</h2>
+        <p class="cp-desc">
+          Setiap pasangan nilai <strong style="color:var(--indigo-bright);">Input (x)</strong> dan <strong style="color:var(--emerald-bright);">Output y = f(x)</strong> membentuk sebuah titik lokasi <span class="mono">(x, y)</span> di bidang Kartesius. Lengkapi tabel di bawah ini, amati titik-titiknya muncul di bidang koordinat, lalu hubungkan menjadi garis lurus!
+        </p>
+      </div>
+
+      <!-- Function Selector Strip -->
+      <div class="preset-strip" id="cp1-preset-bar">
+        <span style="font-size: 0.84rem; font-weight: 700; color: var(--text-secondary);">Pilih Fungsi Linear:</span>
+        <button class="btn-secondary active-toggle" data-fn="f1" onclick="selectCp1Func('f1')">f(x) = 2x + 1</button>
+        <button class="btn-secondary" data-fn="f2" onclick="selectCp1Func('f2')">f(x) = -x + 4</button>
+        <button class="btn-secondary" data-fn="f3" onclick="selectCp1Func('f3')">f(x) = 0.5x - 1</button>
+        <button class="btn-secondary" data-fn="custom" onclick="selectCp1Func('custom')">🛠️ Fungsi Kustom</button>
+      </div>
+
+      <!-- Custom Function Input Panel -->
+      <div id="cp1-custom-bar" style="display: none; background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 12px 16px; margin-bottom: 16px; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <span style="font-weight: 700; font-size: 0.88rem;">Atur Rumus Kustom: <span class="mono">f(x) =</span></span>
+        <input type="number" id="cp1-custom-a" class="text-input mono" value="1" step="0.5" min="-4" max="4" style="width: 75px;" />
+        <span class="mono" style="font-weight: 700;">x +</span>
+        <input type="number" id="cp1-custom-b" class="text-input mono" value="2" step="1" min="-5" max="5" style="width: 75px;" />
+        <button class="btn-primary" style="padding: 8px 14px;" onclick="applyCp1CustomFunc()">Terapkan ke Tabel</button>
+      </div>
+
+      <div class="cp1-grid">
+        <!-- Left: Interactive Input-Output Table -->
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title" id="cp1-table-title">📊 Tabel Nilai f(x) = 2x + 1</h3>
+            <button class="btn-secondary" style="padding: 5px 10px; font-size: 0.78rem;" onclick="autoFillCp1Table()">✨ Isi Otomatis</button>
+          </div>
+          <p style="font-size: 0.84rem; color: var(--text-secondary); margin-bottom: 12px;">
+            Ketik hasil perhitungan <span class="mono">f(x)</span> pada kotak kosong di bawah untuk memunculkan titiknya pada grafik:
+          </p>
+
+          <table class="coord-table">
+            <thead>
+              <tr>
+                <th style="color: var(--indigo-bright);">Input (x)</th>
+                <th style="color: var(--emerald-bright);">Output y = f(x)</th>
+                <th style="color: var(--amber);">Titik (x, y)</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="cp1-coord-tbody"></tbody>
+          </table>
+
+          <div style="margin-top: 16px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
+            <button class="btn-emerald" id="cp1-connect-btn" onclick="toggleCp1ConnectLine()">📈 Hubungkan Titik menjadi Garis Linear</button>
+          </div>
+          <div id="cp1-line-msg" style="margin-top: 10px; font-size: 0.84rem; color: var(--text-secondary);"></div>
+        </div>
+
+        <!-- Right: 4-Quadrant Cartesian Plane SVG -->
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">📐 Bidang Kartesius (Kuadran I–IV)</h3>
+            <span class="pill-tag pill-amber" id="cp1-selected-coord">Klik titik untuk detail</span>
+          </div>
+          <div class="svg-box">
+            <svg id="cp1-cartesian-svg" viewBox="0 0 420 420" width="100%" height="390" aria-label="Bidang Kartesius 4 Kuadran"></svg>
+          </div>
+          <p style="font-size: 0.78rem; color: var(--text-muted); margin-top: 8px;">
+            💡 <em>Tip: Klik titik mana saja pada bidang Kartesius untuk melihat proyeksi ke sumbu-X dan sumbu-Y.</em>
+          </p>
+        </div>
+      </div>
+
+      <!-- Mini-Quiz Verification -->
+      <div class="card" style="margin-top: 20px; border: 1.5px solid var(--indigo);">
+        <div class="card-header">
+          <h3 class="card-title">⚡ Verifikasi Pemahaman Membaca Grafik</h3>
+          <span class="pill-tag" id="cp1-quiz-badge">Belum Selesai</span>
+        </div>
+        <p style="font-size: 0.92rem; font-weight: 600; margin-bottom: 10px;">
+          Jika grafik fungsi linear <span class="mono">f(x) = 2x + 1</span> melewati titik <span class="mono">(3, y)</span>, berapakah nilai koordinat <span class="mono">y</span> dan di kuadran manakah titik tersebut berada?
+        </p>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px;" id="cp1-quiz-opts">
+          <button class="opt-btn" onclick="checkCp1Quiz(0, this)">y = 7, berada di Kuadran I</button>
+          <button class="opt-btn" onclick="checkCp1Quiz(1, this)">y = 6, berada di Kuadran II</button>
+          <button class="opt-btn" onclick="checkCp1Quiz(2, this)">y = -5, berada di Kuadran IV</button>
+        </div>
+        <div id="cp1-quiz-fb"></div>
+      </div>
+
+      <div class="nav-footer-bar">
+        <span style="font-size: 0.84rem; color: var(--text-muted);">Hubungkan titik menjadi garis &amp; jawab pertanyaan di atas untuk menuntaskan Checkpoint 1.</span>
+        <button class="btn-primary" onclick="goToCheckpoint(2)">Lanjut ke Checkpoint 2: Eksplorator f(x) = ax + b →</button>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         CHECKPOINT 2: EKSPLORATOR PERUBAHAN GRAFIK f(x) = ax + b
+         =================================================================== -->
+    <section id="cp-2" class="cp-section">
+      <div class="cp-hero">
+        <div class="cpa-badge">Checkpoint 2 • Pictorial → Abstract (~20 Menit)</div>
+        <h2 class="cp-title">Eksplorator Perubahan Grafik f(x) = ax + b</h2>
+        <p class="cp-desc">
+          Ubah nilai koefisien kemiringan <strong style="color:var(--indigo-bright);">a (gradien)</strong> dan konstanta <strong style="color:var(--amber);">b (titik potong sumbu-y)</strong> menggunakan slider di bawah. Amati bagaimana garis biru bergerak dibandingkan dengan garis referensi putus-putus <span class="mono">f(x) = x</span>!
+        </p>
+      </div>
+
+      <div class="cp2-grid">
+        <!-- Left: Controls, Slope Indicator & 3 Missions -->
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">🎛️ Panel Kontrol Parameter Grafik</h3>
+            <span class="mono" style="font-weight: 800; font-size: 1rem; color: var(--indigo-bright);" id="cp2-live-formula">f(x) = 1x + 0</span>
+          </div>
+
+          <!-- Slider a -->
+          <div class="slider-control-card">
+            <div class="slider-top-row">
+              <label for="slider-a" style="font-weight: 700; font-size: 0.9rem; color: var(--indigo-bright);">
+                Kemiringan / Gradien (a): <span class="mono" id="val-a-display">1</span>
+              </label>
+              <div class="stepper-mini-group">
+                <button class="mini-step-btn" onclick="stepParam('a', -0.5)" aria-label="Kurangi a">−</button>
+                <button class="mini-step-btn" onclick="stepParam('a', 0.5)" aria-label="Tambah a">+</button>
+              </div>
+            </div>
+            <input type="range" id="slider-a" min="-5" max="5" step="0.5" value="1" oninput="onExplorerParamChange()" />
+            <div style="display: flex; justify-content: space-between; font-size: 0.74rem; color: var(--text-muted); margin-top: 4px;">
+              <span>-5 (Turun Curam)</span>
+              <span>0 (Datar)</span>
+              <span>+5 (Naik Curam)</span>
+            </div>
+          </div>
+
+          <!-- Slider b -->
+          <div class="slider-control-card">
+            <div class="slider-top-row">
+              <label for="slider-b" style="font-weight: 700; font-size: 0.9rem; color: var(--amber);">
+                Titik Potong Sumbu-Y (b): <span class="mono" id="val-b-display">0</span>
+              </label>
+              <div class="stepper-mini-group">
+                <button class="mini-step-btn" onclick="stepParam('b', -1)" aria-label="Kurangi b">−</button>
+                <button class="mini-step-btn" onclick="stepParam('b', 1)" aria-label="Tambah b">+</button>
+              </div>
+            </div>
+            <input type="range" id="slider-b" min="-8" max="8" step="1" value="0" oninput="onExplorerParamChange()" />
+            <div style="display: flex; justify-content: space-between; font-size: 0.74rem; color: var(--text-muted); margin-top: 4px;">
+              <span>-8 (Geser Bawah)</span>
+              <span>0 (Pusat)</span>
+              <span>+8 (Geser Atas)</span>
+            </div>
+          </div>
+
+          <!-- Dynamic Slope Behavior Readout -->
+          <div class="slope-indicator-box" id="cp2-slope-behavior"></div>
+
+          <!-- 3 Exploration Missions -->
+          <h4 style="font-size: 0.92rem; font-weight: 800; margin-bottom: 8px;">🏆 3 Misi Tantangan Eksplorasi (Otomatis Tervalidasi):</h4>
+          <div class="mission-card" id="cp2-m1">
+            <span id="cp2-m1-icon">⬜</span>
+            <span><strong>Misi 1:</strong> Buat garis yang <strong>menurun tajam (a ≤ -2)</strong> dan memotong sumbu-y tepat di titik <strong>(0, 4)</strong>.</span>
+          </div>
+          <div class="mission-card" id="cp2-m2">
+            <span id="cp2-m2-icon">⬜</span>
+            <span><strong>Misi 2:</strong> Buat garis <strong>mendatar / konstan (a = 0)</strong> yang berada pada ketinggian <strong>y = -3</strong>.</span>
+          </div>
+          <div class="mission-card" id="cp2-m3">
+            <span id="cp2-m3-icon">⬜</span>
+            <span><strong>Misi 3:</strong> Buat garis <strong>naik landai (0 &lt; a &lt; 1)</strong> yang melewati titik pusat koordinat <strong>(0, 0)</strong>.</span>
+          </div>
+        </div>
+
+        <!-- Right: Real-time Cartesian Graph -->
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">📈 Grafik Real-Time &amp; Titik Potong Sumbu-Y</h3>
+            <span class="pill-tag pill-amber" id="cp2-yintercept-pill">Potong-Y: (0, 0)</span>
+          </div>
+          <div class="svg-box">
+            <svg id="cp2-explorer-svg" viewBox="0 0 440 440" width="100%" height="410" aria-label="Grafik Eksplorator Fungsi Linear"></svg>
+          </div>
+          <div style="display: flex; gap: 16px; flex-wrap: wrap; font-size: 0.78rem; color: var(--text-muted); margin-top: 10px;">
+            <span><strong style="color: var(--indigo-bright);">━━</strong> Garis Aktif f(x) = ax + b</span>
+            <span><strong style="color: #94a3b8;">┄┄</strong> Referensi f(x) = x</span>
+            <span><strong style="color: var(--amber);">●</strong> Titik Potong Sumbu-Y (0, b)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mid-Session Reflection Break -->
+      <div class="card" style="margin-top: 20px; border: 1.5px solid var(--emerald);">
+        <div class="card-header">
+          <h3 class="card-title">🧘 Jeda Refleksi Tengah Sesi (1 Kalimat)</h3>
+          <span class="pill-tag pill-emerald">Jeda Kognitif</span>
+        </div>
+        <p style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 10px;">
+          Setelah menggeser parameter <span class="mono">a</span> dan <span class="mono">b</span>, tuliskan 1 kalimat kesimpulanmu: <strong>Apa perbedaan pengaruh nilai <span class="mono">a</span> dan nilai <span class="mono">b</span> terhadap bentuk atau posisi garis?</strong>
+        </p>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <input type="text" id="cp2-mid-reflection" class="text-input" style="flex: 1; min-width: 260px;" placeholder="Contoh: Nilai a menentukan kemiringan garis naik/turun, sedangkan nilai b menggeser posisi garis naik/turun di sumbu-y..." />
+          <button class="btn-emerald" onclick="saveCp2MidReflection()">Simpan Refleksi</button>
+        </div>
+        <div id="cp2-mid-fb"></div>
+      </div>
+
+      <div class="nav-footer-bar">
+        <button class="btn-secondary" onclick="goToCheckpoint(1)">← Kembali ke Tabel Kartesius</button>
+        <button class="btn-primary" onclick="goToCheckpoint(3)">Lanjut ke Checkpoint 3: Pemodelan Nyata →</button>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         CHECKPOINT 3: SIMULATOR PEMODELAN MASALAH SEHARI-HARI
+         =================================================================== -->
+    <section id="cp-3" class="cp-section">
+      <div class="cp-hero">
+        <div class="cpa-badge">Checkpoint 3 • Aplikasi Kontekstual Remaja (~20 Menit)</div>
+        <h2 class="cp-title">Simulator Pemodelan Masalah Sehari-Hari</h2>
+        <p class="cp-desc">
+          Fungsi linear <span class="mono">f(x) = ax + b</span> sangat sering dipakai untuk menghitung biaya layanan digital dan transportasi. Pilih skenario di bawah, susun rumus fungsinya, lalu geser <strong>Slider Simulasi</strong> untuk melihat pergerakan biaya pada tabel dan grafik!
+        </p>
+      </div>
+
+      <!-- 3 Scenario Tabs -->
+      <div class="preset-strip" id="cp3-scenario-tabs">
+        <button class="btn-secondary active-toggle" data-scen="0" onclick="selectScenario(0)">🛵 (a) Tarif Ojek Online &amp; Antar Makanan</button>
+        <button class="btn-secondary" data-scen="1" onclick="selectScenario(1)">🎬 (b) Langganan Streaming &amp; Sewa Film</button>
+        <button class="btn-secondary" data-scen="2" onclick="selectScenario(2)">🎸 (c) Penyewaan Studio Musik / Sepeda Listrik</button>
+      </div>
+
+      <div class="cp3-layout">
+        <!-- Left: Story, Formula Builder & Value Table -->
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title" id="cp3-scen-title">Skenario 1</h3>
+            <span class="pill-tag pill-emerald" id="cp3-scen-status">Belum Teruji</span>
+          </div>
+
+          <p style="font-size: 0.92rem; color: var(--text-secondary); line-height: 1.65;" id="cp3-scen-story"></p>
+
+          <!-- Step 1: Build Formula -->
+          <div style="margin-top: 14px;">
+            <div style="font-size: 0.85rem; font-weight: 700;">1. Susun Model Fungsi Biaya <span class="mono">f(x) = ax + b</span> (dalam ribuan rupiah):</div>
+            <div class="formula-builder-row">
+              <span class="mono" style="font-weight: 800;">f(x) =</span>
+              <select id="cp3-select-a" class="text-input mono"></select>
+              <span class="mono" style="font-weight: 800;">x +</span>
+              <select id="cp3-select-b" class="text-input mono"></select>
+              <button class="btn-primary" style="padding: 8px 14px;" onclick="verifyScenarioFormula()">Cek Rumus</button>
+            </div>
+            <div id="cp3-formula-fb"></div>
+          </div>
+
+          <!-- Step 2: Interactive Simulation Slider -->
+          <div class="slider-control-card" style="margin-top: 14px;">
+            <div class="slider-top-row">
+              <label for="cp3-sim-slider" style="font-weight: 700; font-size: 0.9rem; color: var(--indigo-bright);" id="cp3-sim-label">
+                2. Uji Simulasi Jarak (x): 4 km
+              </label>
+              <span class="mono" style="font-weight: 800; color: var(--amber);" id="cp3-sim-cost-badge">Total: Rp17.000</span>
+            </div>
+            <input type="range" id="cp3-sim-slider" min="0" max="10" step="1" value="4" oninput="onScenarioSliderMove()" />
+            <div style="font-size: 0.84rem; color: var(--text-secondary); margin-top: 6px;" id="cp3-sim-breakdown"></div>
+          </div>
+
+          <!-- Auto Value Table -->
+          <div style="margin-top: 14px; border: 1px solid var(--border-subtle); border-radius: 10px; overflow: hidden;">
+            <table class="coord-table">
+              <thead>
+                <tr>
+                  <th id="cp3-th-x">Nilai x</th>
+                  <th>Perhitungan Rumus</th>
+                  <th id="cp3-th-y">Total Biaya f(x)</th>
+                </tr>
+              </thead>
+              <tbody id="cp3-scen-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Right: Quadrant I Contextual Graph -->
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">📊 Grafik Kartesius Kontekstual (Kuadran I)</h3>
+            <span class="pill-tag pill-amber" id="cp3-graph-point-pill">Titik Uji: (4, 17)</span>
+          </div>
+          <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 10px;">
+            Karena jarak, jumlah film, dan waktu tidak mungkin negatif, grafik masalah sehari-hari fokus pada <strong>Kuadran I</strong> (<span class="mono">x ≥ 0, y ≥ 0</span>).
+          </p>
+          <div class="svg-box">
+            <svg id="cp3-context-svg" viewBox="0 0 430 390" width="100%" height="370" aria-label="Grafik Kontekstual Kuadran I"></svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-footer-bar">
+        <button class="btn-secondary" onclick="goToCheckpoint(2)">← Kembali ke Eksplorator Grafik</button>
+        <button class="btn-primary" onclick="goToCheckpoint(4)">Lanjut ke Checkpoint 4: Asesmen Literasi Numerasi →</button>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         CHECKPOINT 4: ASESMEN LITERASI NUMERASI (GAYA AKM)
+         =================================================================== -->
+    <section id="cp-4" class="cp-section">
+      <div class="cp-hero">
+        <div class="cpa-badge">Checkpoint 4 • Literasi Numerasi Berbasis Stimulus (~20 Menit)</div>
+        <h2 class="cp-title">Asesmen Literasi Numerasi: Memilih Paket Layanan Cloud &amp; Belajar</h2>
+        <p class="cp-desc">
+          Cermati informasi paket layanan penyimpanan cloud berikut, lalu jawab <strong>5 soal berjenjang</strong> (Pilihan Ganda, Benar/Salah pernyataan, Isian Singkat, Analisis Titik Potong, dan Studi Kasus Keputusan).
+        </p>
+      </div>
+
+      <!-- Stimulus Box (Infographic Table + Comparison Graph) -->
+      <div class="stimulus-box">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+          <h3 style="font-size: 1.08rem; font-weight: 800; color: var(--indigo-bright);">📰 Stimulus Data: Layanan "NūmaCloud Edu" untuk Pelajar</h3>
+          <span class="pill-tag pill-amber">x = Tambahan Kuota Penyimpanan (dalam GB)</span>
+        </div>
+        <p style="font-size: 0.9rem; color: var(--text-secondary); margin-top: 8px;">
+          Untuk menyimpan proyek video dan tugas sekolah, NūmaCloud Edu menawarkan dua pilihan langganan bulanan dengan biaya dasar dan biaya tambahan per <strong>1 GB (x)</strong> sebagai berikut:
+        </p>
+
+        <div class="stimulus-grid">
+          <div>
+            <table class="coord-table" style="background: var(--bg-surface); border-radius: 10px; overflow: hidden;">
+              <thead>
+                <tr>
+                  <th>Komponen Biaya</th>
+                  <th style="color: var(--indigo-bright);">Paket Hemat H(x)</th>
+                  <th style="color: var(--emerald-bright);">Paket Pro P(x)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="font-family: var(--font-sans); font-weight: 600;">Biaya Langganan Dasar</td>
+                  <td>Rp10.000</td>
+                  <td>Rp25.000</td>
+                </tr>
+                <tr>
+                  <td style="font-family: var(--font-sans); font-weight: 600;">Biaya per 1 GB Tambahan</td>
+                  <td>Rp5.000 / GB</td>
+                  <td>Rp2.000 / GB</td>
+                </tr>
+                <tr>
+                  <td style="font-family: var(--font-sans); font-weight: 600;">x = 0 GB</td>
+                  <td>Rp10.000</td>
+                  <td>Rp25.000</td>
+                </tr>
+                <tr>
+                  <td style="font-family: var(--font-sans); font-weight: 600;">x = 2 GB</td>
+                  <td>Rp20.000</td>
+                  <td>Rp29.000</td>
+                </tr>
+                <tr>
+                  <td style="font-family: var(--font-sans); font-weight: 600;">x = 5 GB</td>
+                  <td><strong>Rp35.000</strong></td>
+                  <td><strong>Rp35.000</strong></td>
+                </tr>
+                <tr>
+                  <td style="font-family: var(--font-sans); font-weight: 600;">x = 8 GB</td>
+                  <td>Rp50.000</td>
+                  <td>Rp41.000</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="svg-box" style="padding: 8px;">
+            <svg viewBox="0 0 360 250" width="100%" height="235" aria-label="Grafik Perbandingan Paket Hemat dan Paket Pro">
+              <!-- Axes -->
+              <line x1="48" y1="20" x2="48" y2="210" stroke="currentColor" stroke-width="2"/>
+              <line x1="42" y1="210" x2="340" y2="210" stroke="currentColor" stroke-width="2"/>
+              <text x="335" y="232" text-anchor="end" fill="currentColor" font-size="10.5" font-weight="700">Tambahan GB (x)</text>
+              <text x="14" y="14" fill="currentColor" font-size="10.5" font-weight="700">Biaya (Ribu Rp)</text>
+
+              <!-- Y grid (0 to 50) -->
+              <text x="40" y="213" text-anchor="end" fill="currentColor" font-size="10">0</text>
+              <line x1="48" y1="174" x2="335" y2="174" stroke="currentColor" stroke-opacity="0.1"/>
+              <text x="40" y="177" text-anchor="end" fill="currentColor" font-size="10">10</text>
+              <line x1="48" y1="138" x2="335" y2="138" stroke="currentColor" stroke-opacity="0.1"/>
+              <text x="40" y="141" text-anchor="end" fill="currentColor" font-size="10">20</text>
+              <line x1="48" y1="102" x2="335" y2="102" stroke="currentColor" stroke-opacity="0.1"/>
+              <text x="40" y="105" text-anchor="end" fill="currentColor" font-size="10">30</text>
+              <line x1="48" y1="66" x2="335" y2="66" stroke="currentColor" stroke-opacity="0.1"/>
+              <text x="40" y="69" text-anchor="end" fill="currentColor" font-size="10">40</text>
+              <line x1="48" y1="30" x2="335" y2="30" stroke="currentColor" stroke-opacity="0.1"/>
+              <text x="40" y="33" text-anchor="end" fill="currentColor" font-size="10">50</text>
+
+              <!-- X labels (0, 2, 5, 8) -> xScale = 32px per GB -->
+              <text x="112" y="224" text-anchor="middle" fill="currentColor" font-size="10">2</text>
+              <text x="208" y="224" text-anchor="middle" fill="currentColor" font-size="10">5</text>
+              <text x="304" y="224" text-anchor="middle" fill="currentColor" font-size="10">8</text>
+
+              <!-- Paket Hemat H(x) = 5x + 10: (0,10)->(48,174), (8,50)->(304,30) -->
+              <line x1="48" y1="174" x2="304" y2="30" stroke="#6366f1" stroke-width="3"/>
+              <!-- Paket Pro P(x) = 2x + 25: (0,25)->(48,120), (8,41)->(304,62.4) -->
+              <line x1="48" y1="120" x2="304" y2="62.4" stroke="#10b981" stroke-width="3"/>
+
+              <!-- Intersection Point (5, 35) -> x=208, y=210 - 35*3.6 = 84 -->
+              <circle cx="208" cy="84" r="6" fill="#f59e0b" stroke="#fff" stroke-width="2"/>
+              <text x="216" y="80" fill="#f59e0b" font-size="10.5" font-weight="800">(5, 35)</text>
+
+              <!-- Legend -->
+              <rect x="64" y="26" width="128" height="42" rx="6" fill="rgba(15,23,42,0.75)"/>
+              <line x1="72" y1="40" x2="90" y2="40" stroke="#6366f1" stroke-width="3"/>
+              <text x="95" y="43" fill="#fff" font-size="10" font-weight="700">Paket Hemat H(x)</text>
+              <line x1="72" y1="56" x2="90" y2="56" stroke="#10b981" stroke-width="3"/>
+              <text x="95" y="59" fill="#fff" font-size="10" font-weight="700">Paket Pro P(x)</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5 AKM-Style Questions -->
+      <!-- Soal 1: Pilihan Ganda Tunggal -->
+      <div class="akm-question-card">
+        <span class="pill-tag">Soal 1 • Pilihan Ganda Tunggal (Pemodelan Fungsi)</span>
+        <p style="font-size: 0.95rem; font-weight: 700; margin: 8px 0 12px;">
+          1. Jika <span class="mono">H(x)</span> menyatakan total biaya Paket Hemat dalam <strong>ribuan rupiah</strong> untuk tambahan penyimpanan <span class="mono">x</span> GB, manakah rumus fungsi yang tepat?
+        </p>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px;" id="akm-q1-opts">
+          <button class="opt-btn" onclick="selectAkmQ1(0, this)">H(x) = 10x + 5</button>
+          <button class="opt-btn" onclick="selectAkmQ1(1, this)">H(x) = 5x + 10</button>
+          <button class="opt-btn" onclick="selectAkmQ1(2, this)">H(x) = 2x + 25</button>
+          <button class="opt-btn" onclick="selectAkmQ1(3, this)">H(x) = 15x</button>
+        </div>
+        <div class="akm-explanation" id="akm-exp-1">
+          <strong>Pembahasan:</strong> Biaya tetap dasar adalah Rp10.000 (konstanta <span class="mono">b = 10</span>) dan biaya variabel Rp5.000 per GB (koefisien <span class="mono">a = 5</span>). Maka <span class="mono">H(x) = 5x + 10</span>.
+        </div>
+      </div>
+
+      <!-- Soal 2: Kategori Benar / Salah -->
+      <div class="akm-question-card">
+        <span class="pill-tag pill-emerald">Soal 2 • Kategori Benar / Salah (Interpretasi Grafik &amp; Tabel)</span>
+        <p style="font-size: 0.95rem; font-weight: 700; margin: 8px 0 10px;">
+          2. Tentukan apakah setiap pernyataan berikut <strong>Benar</strong> atau <strong>Salah</strong> berdasarkan stimulus di atas:
+        </p>
+        <table class="tf-table">
+          <thead>
+            <tr>
+              <th style="text-align: left;">Pernyataan</th>
+              <th style="width: 90px;">Benar</th>
+              <th style="width: 90px;">Salah</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>a. Garis grafik Paket Hemat lebih curam dibandingkan garis grafik Paket Pro.</td>
+              <td style="text-align: center;"><button class="tf-btn" data-row="0" data-val="true" onclick="selectAkmTf(0, true, this)">Benar</button></td>
+              <td style="text-align: center;"><button class="tf-btn" data-row="0" data-val="false" onclick="selectAkmTf(0, false, this)">Salah</button></td>
+            </tr>
+            <tr>
+              <td>b. Jika siswa tidak menambah penyimpanan (x = 0), Paket Pro lebih murah daripada Paket Hemat.</td>
+              <td style="text-align: center;"><button class="tf-btn" data-row="1" data-val="true" onclick="selectAkmTf(1, true, this)">Benar</button></td>
+              <td style="text-align: center;"><button class="tf-btn" data-row="1" data-val="false" onclick="selectAkmTf(1, false, this)">Salah</button></td>
+            </tr>
+            <tr>
+              <td>c. Titik potong sumbu-y untuk grafik Paket Pro berada pada koordinat (0, 25).</td>
+              <td style="text-align: center;"><button class="tf-btn" data-row="2" data-val="true" onclick="selectAkmTf(2, true, this)">Benar</button></td>
+              <td style="text-align: center;"><button class="tf-btn" data-row="2" data-val="false" onclick="selectAkmTf(2, false, this)">Salah</button></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="akm-explanation" id="akm-exp-2">
+          <strong>Pembahasan:</strong><br>
+          • (a) <strong>Benar</strong>, karena kemiringan Paket Hemat (a = 5) lebih besar daripada Paket Pro (a = 2).<br>
+          • (b) <strong>Salah</strong>, saat x = 0 biaya Paket Pro Rp25.000 sedangkan Paket Hemat Rp10.000.<br>
+          • (c) <strong>Benar</strong>, biaya awal Paket Pro adalah 25 ribu sehingga memotong sumbu-y di (0, 25).
+        </div>
+      </div>
+
+      <!-- Soal 3: Isian Singkat Numerik -->
+      <div class="akm-question-card">
+        <span class="pill-tag pill-amber">Soal 3 • Isian Singkat Numerik (Evaluasi Fungsi)</span>
+        <p style="font-size: 0.95rem; font-weight: 700; margin: 8px 0 12px;">
+          3. Dina memilih <strong>Paket Pro</strong> dengan rumus <span class="mono">P(x) = 2x + 25</span> (dalam ribuan rupiah). Jika Dina membutuhkan tambahan penyimpanan sebesar <strong>12 GB</strong>, berapa <strong>ribu rupiah</strong> total biaya yang harus dibayar Dina?
+        </p>
+        <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+          <span style="font-weight: 700;">Total Biaya =</span>
+          <input type="number" id="akm-q3-input" class="text-input mono" style="width: 120px;" placeholder="Angka..." />
+          <span style="font-weight: 600; color: var(--text-secondary);">ribu rupiah</span>
+        </div>
+        <div class="akm-explanation" id="akm-exp-3">
+          <strong>Pembahasan:</strong> Substitusikan <span class="mono">x = 12</span> ke dalam <span class="mono">P(x) = 2x + 25</span> → <span class="mono">P(12) = 2(12) + 25 = 24 + 25 = <strong>49</strong></span> ribu rupiah (Rp49.000).
+        </div>
+      </div>
+
+      <!-- Soal 4: Analisis Titik Potong -->
+      <div class="akm-question-card">
+        <span class="pill-tag">Soal 4 • Analisis Titik Potong Dua Grafik</span>
+        <p style="font-size: 0.95rem; font-weight: 700; margin: 8px 0 12px;">
+          4. Perhatikan titik koordinat <span class="mono">(5, 35)</span> tempat kedua garis berpotongan pada grafik stimulus. Apa makna matematis dari titik potong tersebut?
+        </p>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px;" id="akm-q4-opts">
+          <button class="opt-btn" onclick="selectAkmQ4(0, this)">Kedua paket hanya bisa digunakan maksimal 5 bulan.</button>
+          <button class="opt-btn" onclick="selectAkmQ4(1, this)">Pada tambahan 5 GB, biaya kedua paket sama persis yaitu Rp35.000.</button>
+          <button class="opt-btn" onclick="selectAkmQ4(2, this)">Selisih biaya kedua paket selalu Rp35.000 setiap 5 GB.</button>
+        </div>
+        <div class="akm-explanation" id="akm-exp-4">
+          <strong>Pembahasan:</strong> Titik potong dua grafik berarti pada input <span class="mono">x = 5</span> GB, kedua fungsi menghasilkan output yang sama: <span class="mono">H(5) = 5(5) + 10 = 35</span> dan <span class="mono">P(5) = 2(5) + 25 = 35</span> (Rp35.000).
+        </div>
+      </div>
+
+      <!-- Soal 5: Studi Kasus Pengambilan Keputusan -->
+      <div class="akm-question-card">
+        <span class="pill-tag pill-emerald">Soal 5 • Studi Kasus Pengambilan Keputusan</span>
+        <p style="font-size: 0.95rem; font-weight: 700; margin: 8px 0 12px;">
+          5. Kelompok kelas 8C membutuhkan tambahan penyimpanan sebesar <strong>9 GB</strong> untuk mengunggah video dokumenter sekolah. Paket manakah yang paling hemat dan berapa selisih penghematannya?
+        </p>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px;" id="akm-q5-opts">
+          <button class="opt-btn" onclick="selectAkmQ5(0, this)">Paket Hemat lebih murah, hemat Rp12.000</button>
+          <button class="opt-btn" onclick="selectAkmQ5(1, this)">Paket Pro lebih murah, hemat Rp12.000</button>
+          <button class="opt-btn" onclick="selectAkmQ5(2, this)">Paket Pro lebih murah, hemat Rp5.000</button>
+        </div>
+        <div class="akm-explanation" id="akm-exp-5">
+          <strong>Pembahasan:</strong> Untuk <span class="mono">x = 9</span> GB:<br>
+          • Paket Hemat: <span class="mono">H(9) = 5(9) + 10 = 55</span> ribu (Rp55.000)<br>
+          • Paket Pro: <span class="mono">P(9) = 2(9) + 25 = 43</span> ribu (Rp43.000)<br>
+          Jadi <strong>Paket Pro lebih murah</strong> dengan selisih penghematan <span class="mono">55.000 - 43.000 = <strong>Rp12.000</strong></span>.
+        </div>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 16px;">
+        <button class="btn-emerald" onclick="gradeAllAkmQuestions()">✅ Periksa Semua Jawaban &amp; Lihat Pembahasan</button>
+        <div id="akm-total-score-banner" style="font-weight: 800; font-size: 1rem;"></div>
+      </div>
+
+      <div class="nav-footer-bar">
+        <button class="btn-secondary" onclick="goToCheckpoint(3)">← Kembali ke Pemodelan Nyata</button>
+        <button class="btn-primary" onclick="goToCheckpoint(5)">Lanjut ke Checkpoint 5: Rangkuman &amp; Sertifikat →</button>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         CHECKPOINT 5: RANGKUMAN TERPADU (BAGIAN 1-3) & SERTIFIKAT CETAK
+         =================================================================== -->
+    <section id="cp-5" class="cp-section">
+      <div class="cp-hero">
+        <div class="cpa-badge">Checkpoint 5 • Sintesis Utuh Modul Relasi &amp; Fungsi (~10 Menit)</div>
+        <h2 class="cp-title">Peta Rangkuman Terpadu (Bagian 1–3) &amp; Sertifikat Belajar Mandiri</h2>
+        <p class="cp-desc">
+          Luar biasa! Kamu telah menjelajahi seluruh rangkaian <strong>Modul Relasi &amp; Fungsi NŪMA</strong> dari fondasi himpunan hingga pemodelan grafik nyata. Tinjau kembali peta rangkuman berikut dan terbitkan kartu bukti belajarmu.
+        </p>
+      </div>
+
+      <!-- Integrated Concept Map (Bagian 1, 2, 3) -->
+      <div class="summary-trilogy-grid">
+        <div class="trilogy-card" style="border-top: 4px solid var(--indigo);">
+          <span class="pill-tag">Bagian 1 • Fondasi Konsep</span>
+          <h3 style="font-size: 1.05rem; font-weight: 800; margin-top: 8px;">Relasi, Himpunan &amp; Syarat Fungsi</h3>
+          <ul>
+            <li><strong>Tiga Representasi:</strong> Diagram Panah, Himpunan Pasangan Berurutan, dan Diagram Kartesius.</li>
+            <li><strong>Domain, Kodomain &amp; Range:</strong> Daerah asal, daerah kawan, dan anggota daerah kawan yang terkena panah.</li>
+            <li><strong>Syarat Fungsi:</strong> Setiap anggota Domain wajib berpasangan <strong>tepat satu</strong> dengan Kodomain (tidak kosong &amp; tidak bercabang).</li>
+          </ul>
+        </div>
+
+        <div class="trilogy-card" style="border-top: 4px solid var(--emerald);">
+          <span class="pill-tag pill-emerald">Bagian 2 • Mesin &amp; Notasi</span>
+          <h3 style="font-size: 1.05rem; font-weight: 800; margin-top: 8px;">Function Machine &amp; Rumus f(x)</h3>
+          <ul>
+            <li><strong>Mesin Input–Output:</strong> Memproses masukan <span class="mono">x</span> sesuai urutan aturan dan menghasilkan <span class="mono">y = f(x)</span>.</li>
+            <li><strong>Notasi Fungsi:</strong> Ditulis sebagai <span class="mono">f : x → ax + b</span> atau rumus <span class="mono">f(x) = ax + b</span>.</li>
+            <li><strong>Dua Arah Hitung:</strong> Substitusi maju mencari <span class="mono">f(k)</span>, dan <em>reverse thinking</em> mencari input <span class="mono">x</span> saat hasil diketahui.</li>
+          </ul>
+        </div>
+
+        <div class="trilogy-card" style="border-top: 4px solid var(--amber);">
+          <span class="pill-tag pill-amber">Bagian 3 • Grafik &amp; Pemodelan</span>
+          <h3 style="font-size: 1.05rem; font-weight: 800; margin-top: 8px;">Grafik Linear &amp; Literasi Numerasi</h3>
+          <ul>
+            <li><strong>Grafik Kartesius:</strong> Pasangan <span class="mono">(x, f(x))</span> membentuk titik-titik yang terhubung menjadi garis lurus.</li>
+            <li><strong>Peran Parameter a &amp; b:</strong> Nilai <span class="mono">a</span> menentukan kemiringan (naik/turun/datar), sedangkan <span class="mono">b</span> adalah titik potong sumbu-y di <span class="mono">(0, b)</span>.</li>
+            <li><strong>Pemodelan Nyata:</strong> Biaya tetap sebagai <span class="mono">b</span> dan tarif per satuan sebagai <span class="mono">a</span>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Final Reflection Form -->
+      <div class="card" style="border: 1.5px solid var(--indigo);">
+        <div class="card-header">
+          <h3 class="card-title">✍️ Kotak Refleksi Akhir (1 Kalimat Penutup)</h3>
+          <span class="pill-tag">Wajib untuk Sertifikat</span>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 14px; align-items: start;">
+          <div>
+            <label for="cp5-student-name" style="font-size: 0.84rem; font-weight: 700; display: block; margin-bottom: 6px;">Nama Lengkap &amp; Kelas:</label>
+            <input type="text" id="cp5-student-name" class="text-input" style="width: 100%;" placeholder="Contoh: Dimas Saputra (8C)" />
+          </div>
+          <div>
+            <label for="cp5-final-reflection" style="font-size: 0.86rem; font-weight: 700; display: block; margin-bottom: 6px;">
+              "Dalam satu kalimat, bagaimana grafik fungsi linear f(x) = ax + b membantumu memahami masalah kehidupan sehari-hari?"
+            </label>
+            <textarea id="cp5-final-reflection" class="text-input" style="width: 100%; min-height: 74px; resize: vertical;" placeholder="Tuliskan satu kalimat kesimpulan terbaikmu di sini..."></textarea>
+          </div>
+        </div>
+
+        <div style="margin-top: 14px; display: flex; justify-content: flex-end;">
+          <button class="btn-emerald" onclick="publishCertificate()">🎓 Simpan Refleksi &amp; Terbitkan Kartu Bukti Belajar</button>
+        </div>
+        <div id="cp5-reflection-fb"></div>
+      </div>
+
+      <!-- Printable Certificate -->
+      <div class="certificate-card" id="certificate-printable">
+        <div class="cert-header">
+          <div>
+            <div style="font-size: 0.78rem; font-weight: 800; letter-spacing: 0.06em; color: var(--emerald-bright); text-transform: uppercase;">
+              Kartu Bukti Belajar Mandiri • Kurikulum Merdeka
+            </div>
+            <h3 style="font-size: 1.36rem; font-weight: 800; margin-top: 2px;">NŪMA (Numen Number) — Algebra</h3>
+            <p style="font-size: 0.86rem; color: var(--text-secondary);">
+              Modul Relasi &amp; Fungsi (Bagian 3) • Guru Pengampu: <strong>Lusia Adven Ningrum</strong>
+            </p>
+          </div>
+          <button class="btn-primary no-print" onclick="window.print()">🖨️ Cetak / Simpan PDF</button>
+        </div>
+
+        <div style="font-size: 0.96rem; margin-bottom: 12px;">
+          Diberikan kepada: <strong id="cert-student-name" style="font-size: 1.12rem; color: var(--indigo-bright);">Siswa SMP Kelas 8</strong>
+        </div>
+
+        <div class="cert-stats-grid">
+          <div class="cert-stat-box">
+            <div style="font-size: 0.74rem; color: var(--text-muted);">Progres Modul Bagian 3</div>
+            <div style="font-size: 1.2rem; font-weight: 800; color: var(--emerald-bright);" id="cert-progress">0%</div>
+          </div>
+          <div class="cert-stat-box">
+            <div style="font-size: 0.74rem; color: var(--text-muted);">Misi Eksplorator Grafik</div>
+            <div style="font-size: 1.2rem; font-weight: 800; color: var(--indigo-bright);" id="cert-missions">0 / 3 Misi</div>
+          </div>
+          <div class="cert-stat-box">
+            <div style="font-size: 0.74rem; color: var(--text-muted);">Skenario Kontekstual</div>
+            <div style="font-size: 1.2rem; font-weight: 800;" id="cert-scenarios">0 / 3 Skenario</div>
+          </div>
+          <div class="cert-stat-box">
+            <div style="font-size: 0.74rem; color: var(--text-muted);">Asesmen Literasi Numerasi</div>
+            <div style="font-size: 1.2rem; font-weight: 800; color: var(--amber);" id="cert-akm-score">0 / 100</div>
+          </div>
+        </div>
+
+        <div style="background: var(--bg-surface); padding: 14px; border-radius: var(--radius-sm); border: 1px solid var(--border-color); margin-bottom: 10px;">
+          <div style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted); margin-bottom: 3px;">REFLEKSI TENGAH SESI:</div>
+          <div id="cert-mid-quote" style="font-size: 0.88rem; color: var(--text-secondary); font-style: italic;">-</div>
+        </div>
+
+        <div style="background: var(--bg-surface); padding: 14px; border-radius: var(--radius-sm); border: 1px solid var(--border-color);">
+          <div style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted); margin-bottom: 3px;">REFLEKSI AKHIR SISWA:</div>
+          <blockquote id="cert-final-quote" style="font-size: 0.95rem; font-weight: 600; color: var(--text-primary); font-style: italic;">
+            "Belum ada refleksi akhir yang disimpan."
+          </blockquote>
+        </div>
+      </div>
+
+      <div class="nav-footer-bar no-print">
+        <button class="btn-secondary" onclick="goToCheckpoint(4)">← Kembali ke Asesmen Literasi Numerasi</button>
+      </div>
+    
+      <div class="module-footer no-print">
+        <button class="btn-secondary" data-mod="2">← Bagian 2: Mesin & Notasi f(x)</button>
+        <span class="mf-text">Ini bagian terakhir. Hebat, kamu sudah menuntaskan seluruh modul!</span>
+        <button class="btn-primary" data-mod="0" id="mf-home">🏠 Beranda Modul</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Custom Reset Modal -->
+  <div class="modal-backdrop" id="reset-modal">
+    <div class="modal-box">
+      <h3 style="font-size: 1.12rem; font-weight: 800; margin-bottom: 8px;">Atur Ulang Semua Progres Belajar?</h3>
+      <p style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 18px;">
+        Semua grafik yang telah dibuat, misi eksplorasi, skor asesmen literasi numerasi, dan catatan refleksi pada Modul Bagian 3 akan dikembalikan ke awal.
+      </p>
+      <div style="display: flex; justify-content: flex-end; gap: 10px;">
+        <button class="btn-secondary" onclick="closeResetModal()">Batal</button>
+        <button class="btn-primary" style="background: var(--rose);" onclick="confirmResetProgress()">Ya, Reset Semua</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       1. STATE MANAGEMENT & LOCALSTORAGE PERSISTENCE
+       ========================================================================== */
+    const STORAGE_KEY = 'numa_relasi_fungsi_bagian3_v1';
+
+    const defaultState = {
+      theme: 'dark',
+      currentStep: 1,
+      completedSteps: { 1: false, 2: false, 3: false, 4: false, 5: false },
+      cp1: {
+        funcKey: 'f1',
+        customA: 1,
+        customB: 2,
+        lineConnected: false,
+        quizSolved: false
+      },
+      cp2: {
+        a: 1,
+        b: 0,
+        missions: { m1: false, m2: false, m3: false },
+        midReflection: ''
+      },
+      cp3: {
+        activeScenario: 0,
+        solvedScenarios: [false, false, false],
+        simX: 4
+      },
+      cp4: {
+        q1: null,
+        q2: [null, null, null],
+        q3: '',
+        q4: null,
+        q5: null,
+        graded: false,
+        score: 0
+      },
+      cp5: {
+        studentName: '',
+        finalReflection: ''
+      }
+    };
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(defaultState));
+        const parsed = JSON.parse(raw);
+        return {
+          ...defaultState,
+          ...parsed,
+          completedSteps: { ...defaultState.completedSteps, ...(parsed.completedSteps || {}) },
+          cp1: { ...defaultState.cp1, ...(parsed.cp1 || {}) },
+          cp2: {
+            ...defaultState.cp2,
+            ...(parsed.cp2 || {}),
+            missions: { ...defaultState.cp2.missions, ...(parsed.cp2?.missions || {}) }
+          },
+          cp3: { ...defaultState.cp3, ...(parsed.cp3 || {}) },
+          cp4: { ...defaultState.cp4, ...(parsed.cp4 || {}) },
+          cp5: { ...defaultState.cp5, ...(parsed.cp5 || {}) }
+        };
+      } catch (e) {
+        return JSON.parse(JSON.stringify(defaultState));
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+      updateGlobalProgressUI();
+    }
+
+    /* ==========================================================================
+       2. THEME & STEPPER CONTROLLER
+       ========================================================================== */
+    function applyTheme(theme) {
+      const html = document.documentElement;
+      const icon = document.getElementById('theme-icon');
+      const label = document.getElementById('theme-label');
+      if (theme === 'dark') {
+        html.classList.add('dark');
+        icon.textContent = '☀️';
+        label.textContent = 'Mode Terang';
+      } else {
+        html.classList.remove('dark');
+        icon.textContent = '🌙';
+        label.textContent = 'Mode Gelap';
+      }
+      state.theme = theme;
+      saveState();
+    }
+
+    document.getElementById('theme-toggle-btn').addEventListener('click', () => {
+      applyTheme(state.theme === 'dark' ? 'light' : 'dark');
+    });
+
+    document.getElementById('reset-progress-btn').addEventListener('click', () => {
+      document.getElementById('reset-modal').classList.add('open');
+    });
+
+    function closeResetModal() {
+      document.getElementById('reset-modal').classList.remove('open');
+    }
+
+    function confirmResetProgress() {
+      localStorage.removeItem(STORAGE_KEY);
+      state = JSON.parse(JSON.stringify(defaultState));
+      closeResetModal();
+      initAllModules();
+      goToCheckpoint(1);
+    }
+
+    function goToCheckpoint(step) {
+      state.currentStep = step;
+      saveState();
+
+      document.querySelectorAll('.cp-section').forEach(sec => sec.classList.remove('active'));
+      document.getElementById(`cp-${step}`).classList.add('active');
+
+      document.querySelectorAll('.step-btn').forEach(btn => {
+        btn.classList.toggle('active', Number(btn.dataset.step) === step);
+      });
+
+      if (step === 5) updateCertificateUI();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function markCheckpointComplete(step) {
+      state.completedSteps[step] = true;
+      saveState();
+    }
+
+    function updateGlobalProgressUI() {
+      const done = Object.values(state.completedSteps).filter(Boolean).length;
+      const pct = Math.round((done / 5) * 100);
+      document.getElementById('global-progress-fill').style.width = `${pct}%`;
+      document.getElementById('global-progress-text').textContent = `${pct}%`;
+
+      for (let i = 1; i <= 5; i++) {
+        const btn = document.querySelector(`.step-btn[data-step="${i}"]`);
+        const num = document.getElementById(`step-num-${i}`);
+        if (state.completedSteps[i]) {
+          btn.classList.add('completed');
+          num.textContent = '✓';
+        } else {
+          btn.classList.remove('completed');
+          num.textContent = i;
+        }
+      }
+    }
+
+    /* ==========================================================================
+       3. CHECKPOINT 1: TABEL INPUT-OUTPUT KE BIDANG KARTESIUS
+       ========================================================================== */
+    const cp1PresetConfigs = {
+      f1: { label: 'f(x) = 2x + 1', a: 2, b: 1, xs: [-2, -1, 0, 1, 2] },
+      f2: { label: 'f(x) = -x + 4', a: -1, b: 4, xs: [-1, 0, 1, 2, 4] },
+      f3: { label: 'f(x) = 0.5x - 1', a: 0.5, b: -1, xs: [-4, -2, 0, 2, 4] },
+      custom: { label: 'f(x) = 1x + 2', a: 1, b: 2, xs: [-2, -1, 0, 1, 2] }
+    };
+
+    let cp1PlottedStatus = [true, true, false, false, false];
+    let cp1FocusedRow = null;
+
+    function getCp1ActiveParams() {
+      if (state.cp1.funcKey === 'custom') {
+        const a = state.cp1.customA;
+        const b = state.cp1.customB;
+        const bSign = b >= 0 ? `+ ${b}` : `- ${Math.abs(b)}`;
+        return { label: `f(x) = ${a}x ${bSign}`, a, b, xs: [-2, -1, 0, 1, 2] };
+      }
+      return cp1PresetConfigs[state.cp1.funcKey];
+    }
+
+    function selectCp1Func(key) {
+      state.cp1.funcKey = key;
+      state.cp1.lineConnected = false;
+      cp1PlottedStatus = [true, true, false, false, false];
+      cp1FocusedRow = null;
+      saveState();
+
+      document.querySelectorAll('#cp1-preset-bar .btn-secondary').forEach(btn => {
+        btn.classList.toggle('active-toggle', btn.dataset.fn === key);
+      });
+
+      const customBar = document.getElementById('cp1-custom-bar');
+      customBar.style.display = key === 'custom' ? 'flex' : 'none';
+      document.getElementById('cp1-line-msg').textContent = '';
+
+      renderCp1TableAndGraph();
+    }
+
+    function applyCp1CustomFunc() {
+      const a = Number(document.getElementById('cp1-custom-a').value);
+      const b = Number(document.getElementById('cp1-custom-b').value);
+      if (!Number.isFinite(a) || !Number.isFinite(b)) return;
+      state.cp1.customA = a;
+      state.cp1.customB = b;
+      state.cp1.lineConnected = false;
+      cp1PlottedStatus = [true, false, false, false, false];
+      saveState();
+      renderCp1TableAndGraph();
+    }
+
+    function renderCp1TableAndGraph() {
+      const cfg = getCp1ActiveParams();
+      document.getElementById('cp1-table-title').textContent = `📊 Tabel Nilai ${cfg.label}`;
+
+      const tbody = document.getElementById('cp1-coord-tbody');
+      tbody.innerHTML = cfg.xs.map((x, idx) => {
+        const expectedY = Number((cfg.a * x + cfg.b).toFixed(2));
+        const isDone = cp1PlottedStatus[idx];
+        return `
+          <tr>
+            <td style="color: var(--indigo-bright); font-weight: 700;">${x}</td>
+            <td>
+              <input type="number" step="0.5" class="y-cell-input ${isDone ? 'valid' : ''}"
+                id="cp1-cell-${idx}"
+                value="${isDone ? expectedY : ''}"
+                placeholder="?"
+                oninput="onCp1CellInput(${idx}, this)" />
+            </td>
+            <td style="color: var(--amber); font-weight: 700;" id="cp1-pt-label-${idx}">
+              ${isDone ? `(${x}, ${expectedY})` : '(-, -)'}
+            </td>
+            <td id="cp1-st-${idx}">${isDone ? '✅ Terplot' : '⏳ Isi y'}</td>
+          </tr>
+        `;
+      }).join('');
+
+      drawCp1CartesianSVG();
+    }
+
+    function onCp1CellInput(idx, inputEl) {
+      const cfg = getCp1ActiveParams();
+      const x = cfg.xs[idx];
+      const expectedY = Number((cfg.a * x + cfg.b).toFixed(2));
+      const val = Number(inputEl.value);
+
+      if (inputEl.value.trim() !== '' && Math.abs(val - expectedY) < 0.01) {
+        cp1PlottedStatus[idx] = true;
+        inputEl.classList.remove('invalid');
+        inputEl.classList.add('valid');
+        document.getElementById(`cp1-pt-label-${idx}`).textContent = `(${x}, ${expectedY})`;
+        document.getElementById(`cp1-st-${idx}`).textContent = '✅ Terplot';
+        drawCp1CartesianSVG();
+      } else {
+        cp1PlottedStatus[idx] = false;
+        inputEl.classList.remove('valid');
+        if (inputEl.value.trim() !== '') inputEl.classList.add('invalid');
+        document.getElementById(`cp1-pt-label-${idx}`).textContent = '(-, -)';
+        document.getElementById(`cp1-st-${idx}`).textContent = '⏳ Cek hitung';
+        drawCp1CartesianSVG();
+      }
+    }
+
+    function autoFillCp1Table() {
+      cp1PlottedStatus = [true, true, true, true, true];
+      renderCp1TableAndGraph();
+    }
+
+    function toggleCp1ConnectLine() {
+      const plottedCount = cp1PlottedStatus.filter(Boolean).length;
+      const msgEl = document.getElementById('cp1-line-msg');
+      if (plottedCount < 3) {
+        msgEl.innerHTML = `<span style="color: var(--rose); font-weight: 700;">⚠️ Lengkapi minimal 3 baris pada tabel terlebih dahulu sebelum menghubungkan garis!</span>`;
+        return;
+      }
+      state.cp1.lineConnected = true;
+      msgEl.innerHTML = `<span style="color: var(--emerald-bright); font-weight: 700;">✨ Semua titik terhubung membentuk satu garis lurus sempurna!</span>`;
+      checkCp1Completion();
+      drawCp1CartesianSVG();
+    }
+
+    function drawCp1CartesianSVG() {
+      const svg = document.getElementById('cp1-cartesian-svg');
+      const cfg = getCp1ActiveParams();
+      const cx0 = 210;
+      const cy0 = 210;
+      const unit = 32; // range -6 to +6
+
+      let html = `
+        <!-- Quadrant Labels -->
+        <text x="385" y="32" text-anchor="end" fill="currentColor" fill-opacity="0.28" font-size="11" font-weight="800">KUADRAN I (+,+)</text>
+        <text x="35" y="32" text-anchor="start" fill="currentColor" fill-opacity="0.28" font-size="11" font-weight="800">KUADRAN II (-,+)</text>
+        <text x="35" y="398" text-anchor="start" fill="currentColor" fill-opacity="0.28" font-size="11" font-weight="800">KUADRAN III (-,-)</text>
+        <text x="385" y="398" text-anchor="end" fill="currentColor" fill-opacity="0.28" font-size="11" font-weight="800">KUADRAN IV (+,-)</text>
+      `;
+
+      // Grid lines -6 to 6
+      for (let i = -6; i <= 6; i++) {
+        const pos = cx0 + i * unit;
+        const isAxis = i === 0;
+        html += `
+          <line x1="${pos}" y1="18" x2="${pos}" y2="402"
+            stroke="currentColor"
+            stroke-opacity="${isAxis ? '0.65' : '0.1'}"
+            stroke-width="${isAxis ? '2' : '1'}" />
+          <line x1="18" y1="${pos}" x2="402" y2="${pos}"
+            stroke="currentColor"
+            stroke-opacity="${isAxis ? '0.65' : '0.1'}"
+            stroke-width="${isAxis ? '2' : '1'}" />
+        `;
+        if (i !== 0 && i % 2 === 0) {
+          html += `<text x="${pos}" y="${cy0 + 14}" text-anchor="middle" fill="currentColor" fill-opacity="0.6" font-size="10" font-family="JetBrains Mono">${i}</text>`;
+          html += `<text x="${cx0 - 8}" y="${cy0 - i * unit + 3}" text-anchor="end" fill="currentColor" fill-opacity="0.6" font-size="10" font-family="JetBrains Mono">${i}</text>`;
+        }
+      }
+
+      // Axis labels
+      html += `
+        <text x="406" y="${cy0 + 4}" fill="#818cf8" font-size="12" font-weight="800">X</text>
+        <text x="${cx0 + 6}" y="16" fill="#34d399" font-size="12" font-weight="800">Y</text>
+      `;
+
+      // Connected Linear Line if activated
+      if (state.cp1.lineConnected) {
+        const xMin = -6;
+        const xMax = 6;
+        const yMin = cfg.a * xMin + cfg.b;
+        const yMax = cfg.a * xMax + cfg.b;
+        html += `
+          <line x1="${cx0 + xMin * unit}" y1="${cy0 - yMin * unit}"
+                x2="${cx0 + xMax * unit}" y2="${cy0 - yMax * unit}"
+                stroke="#6366f1" stroke-width="3" stroke-linecap="round" />
+        `;
+      }
+
+      // Focused point projection lines
+      if (cp1FocusedRow !== null && cp1PlottedStatus[cp1FocusedRow]) {
+        const fx = cfg.xs[cp1FocusedRow];
+        const fy = Number((cfg.a * fx + cfg.b).toFixed(2));
+        const px = cx0 + fx * unit;
+        const py = cy0 - fy * unit;
+        html += `
+          <line x1="${px}" y1="${py}" x2="${px}" y2="${cy0}" stroke="#f59e0b" stroke-width="1.8" stroke-dasharray="4,3" />
+          <line x1="${cx0}" y1="${py}" x2="${px}" y2="${py}" stroke="#f59e0b" stroke-width="1.8" stroke-dasharray="4,3" />
+        `;
+      }
+
+      // Plotted Points
+      cfg.xs.forEach((x, idx) => {
+        if (!cp1PlottedStatus[idx]) return;
+        const y = Number((cfg.a * x + cfg.b).toFixed(2));
+        const px = cx0 + x * unit;
+        const py = cy0 - y * unit;
+        const isFocused = cp1FocusedRow === idx;
+
+        html += `
+          <g class="plotted-dot" style="cursor:pointer" onclick="focusCp1Point(${idx})">
+            <circle cx="${px}" cy="${py}" r="${isFocused ? 8 : 6.5}"
+              fill="${isFocused ? '#f59e0b' : '#10b981'}"
+              stroke="#ffffff" stroke-width="2" />
+            <text x="${px + 8}" y="${py - 8}" fill="currentColor" font-size="11" font-weight="700" font-family="JetBrains Mono">(${x}, ${y})</text>
+          </g>
+        `;
+      });
+
+      svg.innerHTML = html;
+    }
+
+    function focusCp1Point(idx) {
+      cp1FocusedRow = idx;
+      const cfg = getCp1ActiveParams();
+      const x = cfg.xs[idx];
+      const y = Number((cfg.a * x + cfg.b).toFixed(2));
+      document.getElementById('cp1-selected-coord').textContent = `Titik Aktif: (${x}, ${y})`;
+      drawCp1CartesianSVG();
+    }
+
+    function checkCp1Quiz(chosenIdx, btnEl) {
+      const parent = document.getElementById('cp1-quiz-opts');
+      const fb = document.getElementById('cp1-quiz-fb');
+      parent.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('correct', 'wrong'));
+
+      if (chosenIdx === 0) {
+        btnEl.classList.add('correct');
+        state.cp1.quizSolved = true;
+        document.getElementById('cp1-quiz-badge').textContent = 'Terjawab Benar ✓';
+        document.getElementById('cp1-quiz-badge').className = 'pill-tag pill-emerald';
+        fb.innerHTML = `<div class="feedback-msg feedback-ok">✓ Benar sekali! f(3) = 2(3) + 1 = 7. Karena x = 3 (positif) dan y = 7 (positif), titik (3, 7) berada di Kuadran I.</div>`;
+        checkCp1Completion();
+      } else {
+        btnEl.classList.add('wrong');
+        fb.innerHTML = `<div class="feedback-msg feedback-err">✕ Belum tepat. Substitusikan x = 3 ke rumus f(x) = 2x + 1 lalu periksa tanda positif/negatifnya!</div>`;
+      }
+    }
+
+    function checkCp1Completion() {
+      if (state.cp1.lineConnected && state.cp1.quizSolved) {
+        markCheckpointComplete(1);
+      } else {
+        saveState();
+      }
+    }
+
+    /* ==========================================================================
+       4. CHECKPOINT 2: EKSPLORATOR PERUBAHAN GRAFIK f(x) = ax + b
+       ========================================================================== */
+    function stepParam(param, delta) {
+      if (param === 'a') {
+        const nextA = Math.max(-5, Math.min(5, state.cp2.a + delta));
+        document.getElementById('slider-a').value = nextA;
+      } else {
+        const nextB = Math.max(-8, Math.min(8, state.cp2.b + delta));
+        document.getElementById('slider-b').value = nextB;
+      }
+      onExplorerParamChange();
+    }
+
+    function onExplorerParamChange() {
+      const a = Number(document.getElementById('slider-a').value);
+      const b = Number(document.getElementById('slider-b').value);
+      state.cp2.a = a;
+      state.cp2.b = b;
+
+      document.getElementById('val-a-display').textContent = a;
+      document.getElementById('val-b-display').textContent = b;
+
+      const bPart = b === 0 ? '' : (b > 0 ? ` + ${b}` : ` - ${Math.abs(b)}`);
+      const aPart = a === 0 ? `${b}` : `${a}x${bPart}`;
+      document.getElementById('cp2-live-formula').textContent = `f(x) = ${aPart}`;
+      document.getElementById('cp2-yintercept-pill').textContent = `Potong-Y: (0, ${b})`;
+
+      // Update Slope Behavior Explanation
+      const behaviorBox = document.getElementById('cp2-slope-behavior');
+      if (a > 0) {
+        behaviorBox.style.borderLeftColor = 'var(--emerald)';
+        behaviorBox.innerHTML = `📈 <strong>Arah Garis Naik (Gradien Positif, a = ${a}):</strong> Semakin besar nilai x, nilai y ikut naik. ${Math.abs(a) > 1 ? 'Garis lebih curam daripada f(x) = x.' : (a < 1 ? 'Garis lebih landai daripada f(x) = x.' : 'Kecuraman sama dengan garis referensi f(x) = x.')}`;
+      } else if (a < 0) {
+        behaviorBox.style.borderLeftColor = 'var(--rose)';
+        behaviorBox.innerHTML = `📉 <strong>Arah Garis Turun (Gradien Negatif, a = ${a}):</strong> Semakin ke kanan nilai x, grafik justru menurun. ${Math.abs(a) >= 2 ? 'Penurunan sangat tajam!' : 'Penurunan landai.'}`;
+      } else {
+        behaviorBox.style.borderLeftColor = 'var(--amber)';
+        behaviorBox.innerHTML = `➡️ <strong>Garis Mendatar / Fungsi Konstan (a = 0):</strong> Kemiringan nol. Untuk setiap nilai x, nilai y selalu tetap di <strong>${b}</strong>.`;
+      }
+
+      // Check 3 Exploration Missions
+      if (a <= -2 && b === 4) state.cp2.missions.m1 = true;
+      if (a === 0 && b === -3) state.cp2.missions.m2 = true;
+      if (a > 0 && a < 1 && b === 0) state.cp2.missions.m3 = true;
+
+      updateCp2MissionsUI();
+      drawCp2ExplorerSVG(a, b);
+      checkCp2Completion();
+    }
+
+    function updateCp2MissionsUI() {
+      ['m1', 'm2', 'm3'].forEach((k, idx) => {
+        const done = state.cp2.missions[k];
+        document.getElementById(`cp2-${k}`).classList.toggle('done', done);
+        document.getElementById(`cp2-${k}-icon`).textContent = done ? '✅' : '⬜';
+      });
+    }
+
+    function drawCp2ExplorerSVG(a, b) {
+      const svg = document.getElementById('cp2-explorer-svg');
+      const cx0 = 220;
+      const cy0 = 220;
+      const unit = 22; // -9 to +9
+
+      let html = '';
+      for (let i = -9; i <= 9; i++) {
+        const pos = cx0 + i * unit;
+        const isAxis = i === 0;
+        html += `
+          <line x1="${pos}" y1="16" x2="${pos}" y2="424"
+            stroke="currentColor" stroke-opacity="${isAxis ? '0.65' : '0.09'}" stroke-width="${isAxis ? '2' : '1'}" />
+          <line x1="16" y1="${pos}" x2="424" y2="${pos}"
+            stroke="currentColor" stroke-opacity="${isAxis ? '0.65' : '0.09'}" stroke-width="${isAxis ? '2' : '1'}" />
+        `;
+        if (i !== 0 && i % 2 === 0) {
+          html += `<text x="${pos}" y="${cy0 + 13}" text-anchor="middle" fill="currentColor" fill-opacity="0.55" font-size="9.5" font-family="JetBrains Mono">${i}</text>`;
+          html += `<text x="${cx0 - 7}" y="${cy0 - i * unit + 3}" text-anchor="end" fill="currentColor" fill-opacity="0.55" font-size="9.5" font-family="JetBrains Mono">${i}</text>`;
+        }
+      }
+
+      // Reference Line f(x) = x
+      html += `
+        <line x1="${cx0 - 9 * unit}" y1="${cy0 + 9 * unit}"
+              x2="${cx0 + 9 * unit}" y2="${cy0 - 9 * unit}"
+              stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="5,5" />
+      `;
+
+      // Main Active Line f(x) = ax + b
+      const x1 = -9;
+      const x2 = 9;
+      const y1 = a * x1 + b;
+      const y2 = a * x2 + b;
+      html += `
+        <line x1="${cx0 + x1 * unit}" y1="${cy0 - y1 * unit}"
+              x2="${cx0 + x2 * unit}" y2="${cy0 - y2 * unit}"
+              stroke="#6366f1" stroke-width="3.4" stroke-linecap="round" />
+      `;
+
+      // Highlight Y-Intercept (0, b)
+      const pyIntercept = cy0 - b * unit;
+      html += `
+        <circle cx="${cx0}" cy="${pyIntercept}" r="7.5" fill="#f59e0b" stroke="#ffffff" stroke-width="2.2" />
+        <rect x="${cx0 + 10}" y="${pyIntercept - 13}" width="64" height="20" rx="6" fill="rgba(245,158,11,0.2)" stroke="#f59e0b" stroke-width="1"/>
+        <text x="${cx0 + 42}" y="${pyIntercept + 1}" text-anchor="middle" fill="#f59e0b" font-size="11" font-weight="800" font-family="JetBrains Mono">(0, ${b})</text>
+      `;
+
+      svg.innerHTML = html;
+    }
+
+    function saveCp2MidReflection() {
+      const val = document.getElementById('cp2-mid-reflection').value.trim();
+      const fb = document.getElementById('cp2-mid-fb');
+      if (val.length < 10) {
+        fb.innerHTML = `<div class="feedback-msg feedback-err">✍️ Tuliskan refleksi singkatmu minimal 1 kalimat utuh terlebih dahulu.</div>`;
+        return;
+      }
+      state.cp2.midReflection = val;
+      fb.innerHTML = `<div class="feedback-msg feedback-ok">✅ Refleksi tengah sesi tersimpan!</div>`;
+      checkCp2Completion();
+    }
+
+    function checkCp2Completion() {
+      const allMissions = state.cp2.missions.m1 && state.cp2.missions.m2 && state.cp2.missions.m3;
+      if (allMissions) {
+        markCheckpointComplete(2);
+      } else {
+        saveState();
+      }
+    }
+
+    /* ==========================================================================
+       5. CHECKPOINT 3: SIMULATOR PEMODELAN MASALAH SEHARI-HARI
+       ========================================================================== */
+    const scenariosData = [
+      {
+        title: '🛵 Skenario (a): Tarif Ojek Online & Antar Makanan',
+        story: 'Sebuah aplikasi transportasi menetapkan biaya buka pintu/admin tetap sebesar <strong>Rp5.000</strong> ditambah tarif perjalanan <strong>Rp3.000 per kilometer (x)</strong>. Susun rumus total biaya perjalanan <span class="mono">f(x)</span> dalam ribuan rupiah!',
+        aOptions: [2, 3, 5, 8],
+        bOptions: [3, 5, 10, 15],
+        correctA: 3,
+        correctB: 5,
+        xUnit: 'km',
+        xLabel: 'Jarak (km)',
+        maxX: 10,
+        maxY: 40
+      },
+      {
+        title: '🎬 Skenario (b): Langganan Streaming & Sewa Film Premiere',
+        story: 'Platform streaming favoritmu mematok biaya langganan bulanan <strong>Rp12.000</strong> ditambah biaya sewa <strong>Rp4.000 untuk setiap film premiere (x)</strong> yang ditonton. Susun rumus total tagihan bulanan <span class="mono">f(x)</span> dalam ribuan rupiah!',
+        aOptions: [4, 6, 12, 16],
+        bOptions: [4, 8, 12, 20],
+        correctA: 4,
+        correctB: 12,
+        xUnit: 'film',
+        xLabel: 'Jumlah Film',
+        maxX: 8,
+        maxY: 50
+      },
+      {
+        title: '🎸 Skenario (c): Penyewaan Studio Musik Remaja',
+        story: 'Studio latihan band mematok biaya sewa alat awal <strong>Rp10.000</strong> ditambah biaya pemakaian ruangan <strong>Rp6.000 per jam (x)</strong>. Susun rumus total biaya sewa <span class="mono">f(x)</span> dalam ribuan rupiah!',
+        aOptions: [4, 6, 10, 12],
+        bOptions: [6, 10, 15, 20],
+        correctA: 6,
+        correctB: 10,
+        xUnit: 'jam',
+        xLabel: 'Lama Sewa (jam)',
+        maxX: 8,
+        maxY: 60
+      }
+    ];
+
+    function selectScenario(idx) {
+      state.cp3.activeScenario = idx;
+      const sc = scenariosData[idx];
+      state.cp3.simX = Math.min(state.cp3.simX, sc.maxX);
+      saveState();
+
+      document.querySelectorAll('#cp3-scenario-tabs .btn-secondary').forEach(btn => {
+        btn.classList.toggle('active-toggle', Number(btn.dataset.scen) === idx);
+      });
+
+      document.getElementById('cp3-scen-title').textContent = sc.title;
+      document.getElementById('cp3-scen-story').innerHTML = sc.story;
+      updateScenarioStatusBadge();
+
+      // Populate formula dropdowns
+      const selA = document.getElementById('cp3-select-a');
+      const selB = document.getElementById('cp3-select-b');
+      selA.innerHTML = sc.aOptions.map(v => `<option value="${v}" ${v === sc.correctA && state.cp3.solvedScenarios[idx] ? 'selected' : ''}>${v}</option>`).join('');
+      selB.innerHTML = sc.bOptions.map(v => `<option value="${v}" ${v === sc.correctB && state.cp3.solvedScenarios[idx] ? 'selected' : ''}>${v}</option>`).join('');
+
+      document.getElementById('cp3-formula-fb').innerHTML = state.cp3.solvedScenarios[idx]
+        ? `<div class="feedback-msg feedback-ok">✅ Rumus skenario ini sudah terverifikasi: <strong>f(x) = ${sc.correctA}x + ${sc.correctB}</strong></div>`
+        : '';
+
+      const slider = document.getElementById('cp3-sim-slider');
+      slider.max = sc.maxX;
+      slider.value = state.cp3.simX;
+
+      document.getElementById('cp3-th-x').textContent = sc.xLabel;
+      onScenarioSliderMove();
+    }
+
+    function verifyScenarioFormula() {
+      const idx = state.cp3.activeScenario;
+      const sc = scenariosData[idx];
+      const chosenA = Number(document.getElementById('cp3-select-a').value);
+      const chosenB = Number(document.getElementById('cp3-select-b').value);
+      const fb = document.getElementById('cp3-formula-fb');
+
+      if (chosenA === sc.correctA && chosenB === sc.correctB) {
+        state.cp3.solvedScenarios[idx] = true;
+        fb.innerHTML = `<div class="feedback-msg feedback-ok">🎉 Tepat sekali! Model fungsinya adalah <strong>f(x) = ${sc.correctA}x + ${sc.correctB}</strong>.</div>`;
+        updateScenarioStatusBadge();
+        checkCp3Completion();
+      } else {
+        fb.innerHTML = `<div class="feedback-msg feedback-err">✕ Belum cocok. Ingat: biaya per satuan (${sc.xUnit}) dikalikan dengan x sebagai <strong>a</strong>, sedangkan biaya awal tetap adalah <strong>b</strong>.</div>`;
+      }
+    }
+
+    function updateScenarioStatusBadge() {
+      const idx = state.cp3.activeScenario;
+      const badge = document.getElementById('cp3-scen-status');
+      const solved = state.cp3.solvedScenarios[idx];
+      badge.textContent = solved ? 'Rumus Terverifikasi ✓' : 'Susun Rumusnya';
+      badge.className = solved ? 'pill-tag pill-emerald' : 'pill-tag pill-amber';
+    }
+
+    function onScenarioSliderMove() {
+      const idx = state.cp3.activeScenario;
+      const sc = scenariosData[idx];
+      const xVal = Number(document.getElementById('cp3-sim-slider').value);
+      state.cp3.simX = xVal;
+      saveState();
+
+      const total = sc.correctA * xVal + sc.correctB;
+      document.getElementById('cp3-sim-label').textContent = `2. Uji Simulasi (${sc.xLabel}): ${xVal} ${sc.xUnit}`;
+      document.getElementById('cp3-sim-cost-badge').textContent = `Total: Rp${total}.000`;
+      document.getElementById('cp3-sim-breakdown').innerHTML = `
+        Rincian: Biaya variabel (<span class="mono">${sc.correctA} × ${xVal} = ${sc.correctA * xVal}</span> ribu) + Biaya tetap (<span class="mono">${sc.correctB}</span> ribu) = <strong style="color:var(--emerald-bright);">Rp${total}.000</strong>.
+      `;
+      document.getElementById('cp3-graph-point-pill').textContent = `Titik Uji: (${xVal}, ${total})`;
+
+      // Render Table rows (0, 2, 4, 6, 8)
+      const sampleXs = [0, 2, 4, 6, 8].filter(v => v <= sc.maxX);
+      if (!sampleXs.includes(xVal)) {
+        sampleXs.push(xVal);
+        sampleXs.sort((a, b) => a - b);
+      }
+
+      document.getElementById('cp3-scen-tbody').innerHTML = sampleXs.map(x => {
+        const y = sc.correctA * x + sc.correctB;
+        const isCurrent = x === xVal;
+        return `
+          <tr style="${isCurrent ? 'background: var(--indigo-soft); font-weight: 800;' : ''}">
+            <td>${x} ${sc.xUnit}</td>
+            <td>${sc.correctA}(${x}) + ${sc.correctB}</td>
+            <td style="color: var(--amber);">Rp${y}.000</td>
+          </tr>
+        `;
+      }).join('');
+
+      drawCp3ContextSVG(sc, xVal, total);
+    }
+
+    function drawCp3ContextSVG(sc, activeX, activeY) {
+      const svg = document.getElementById('cp3-context-svg');
+      const ox = 56;
+      const oy = 335;
+      const w = 340;
+      const h = 290;
+
+      const xScale = w / sc.maxX;
+      const yScale = h / sc.maxY;
+
+      let html = `
+        <line x1="${ox}" y1="28" x2="${ox}" y2="${oy + 6}" stroke="currentColor" stroke-width="2" />
+        <line x1="${ox - 6}" y1="${oy}" x2="${ox + w + 12}" y2="${oy}" stroke="currentColor" stroke-width="2" />
+        <text x="${ox + w + 6}" y="${oy + 28}" text-anchor="end" fill="#818cf8" font-size="11" font-weight="700">${sc.xLabel}</text>
+        <text x="16" y="20" fill="#34d399" font-size="11" font-weight="700">Biaya (Ribu Rp)</text>
+      `;
+
+      // X ticks
+      for (let x = 0; x <= sc.maxX; x += 2) {
+        const px = ox + x * xScale;
+        html += `
+          <line x1="${px}" y1="35" x2="${px}" y2="${oy}" stroke="currentColor" stroke-opacity="0.1" stroke-dasharray="3,3" />
+          <text x="${px}" y="${oy + 16}" text-anchor="middle" fill="currentColor" font-size="10" font-family="JetBrains Mono">${x}</text>
+        `;
+      }
+
+      // Y ticks
+      const yStep = sc.maxY / 5;
+      for (let y = 0; y <= sc.maxY; y += yStep) {
+        const py = oy - y * yScale;
+        html += `
+          <line x1="${ox}" y1="${py}" x2="${ox + w}" y2="${py}" stroke="currentColor" stroke-opacity="0.1" stroke-dasharray="3,3" />
+          <text x="${ox - 8}" y="${py + 3}" text-anchor="end" fill="currentColor" font-size="10" font-family="JetBrains Mono">${y}</text>
+        `;
+      }
+
+      // Function Line in Quadrant I
+      const yStart = sc.correctB;
+      const yEnd = sc.correctA * sc.maxX + sc.correctB;
+      html += `
+        <line x1="${ox}" y1="${oy - yStart * yScale}"
+              x2="${ox + sc.maxX * xScale}" y2="${oy - yEnd * yScale}"
+              stroke="#10b981" stroke-width="3.2" stroke-linecap="round" />
+      `;
+
+      // Active Simulation Point + Projection
+      const curPx = ox + activeX * xScale;
+      const curPy = oy - activeY * yScale;
+      html += `
+        <line x1="${curPx}" y1="${curPy}" x2="${curPx}" y2="${oy}" stroke="#f59e0b" stroke-width="1.8" stroke-dasharray="4,3" />
+        <line x1="${ox}" y1="${curPy}" x2="${curPx}" y2="${curPy}" stroke="#f59e0b" stroke-width="1.8" stroke-dasharray="4,3" />
+        <circle cx="${curPx}" cy="${curPy}" r="8" fill="#f59e0b" stroke="#ffffff" stroke-width="2.5" />
+        <text x="${Math.min(curPx + 10, ox + w - 55)}" y="${Math.max(curPy - 10, 42)}" fill="#f59e0b" font-size="11.5" font-weight="800" font-family="JetBrains Mono">(${activeX}, ${activeY})</text>
+      `;
+
+      svg.innerHTML = html;
+    }
+
+    function checkCp3Completion() {
+      const solvedCount = state.cp3.solvedScenarios.filter(Boolean).length;
+      if (solvedCount >= 2) {
+        markCheckpointComplete(3);
+      } else {
+        saveState();
+      }
+    }
+
+    /* ==========================================================================
+       6. CHECKPOINT 4: ASESMEN LITERASI NUMERASI (5 SOAL GAYA AKM)
+       ========================================================================== */
+    function selectAkmQ1(idx, btnEl) {
+      state.cp4.q1 = idx;
+      saveState();
+      document.querySelectorAll('#akm-q1-opts .opt-btn').forEach((b, i) => {
+        b.classList.toggle('selected', i === idx);
+      });
+    }
+
+    function selectAkmTf(rowIdx, val, btnEl) {
+      state.cp4.q2[rowIdx] = val;
+      saveState();
+      document.querySelectorAll(`.tf-btn[data-row="${rowIdx}"]`).forEach(b => {
+        b.classList.toggle('active', (b.dataset.val === 'true') === val);
+      });
+    }
+
+    function selectAkmQ4(idx, btnEl) {
+      state.cp4.q4 = idx;
+      saveState();
+      document.querySelectorAll('#akm-q4-opts .opt-btn').forEach((b, i) => {
+        b.classList.toggle('selected', i === idx);
+      });
+    }
+
+    function selectAkmQ5(idx, btnEl) {
+      state.cp4.q5 = idx;
+      saveState();
+      document.querySelectorAll('#akm-q5-opts .opt-btn').forEach((b, i) => {
+        b.classList.toggle('selected', i === idx);
+      });
+    }
+
+    function gradeAllAkmQuestions() {
+      const q3Raw = document.getElementById('akm-q3-input').value.trim();
+      state.cp4.q3 = q3Raw;
+
+      let pts = 0;
+
+      // Q1: correct = 1 (H(x) = 5x + 10)
+      const q1Btns = document.querySelectorAll('#akm-q1-opts .opt-btn');
+      q1Btns.forEach((b, i) => {
+        b.classList.remove('correct', 'wrong');
+        if (i === 1) b.classList.add('correct');
+        else if (i === state.cp4.q1) b.classList.add('wrong');
+      });
+      if (state.cp4.q1 === 1) pts += 20;
+
+      // Q2: correct = [true, false, true]
+      const tfCorrect = [true, false, true];
+      let tfHits = 0;
+      tfCorrect.forEach((ans, rIdx) => {
+        if (state.cp4.q2[rIdx] === ans) tfHits++;
+      });
+      pts += Math.round((tfHits / 3) * 20);
+
+      // Q3: correct = 49
+      if (Number(q3Raw) === 49) pts += 20;
+
+      // Q4: correct = 1
+      const q4Btns = document.querySelectorAll('#akm-q4-opts .opt-btn');
+      q4Btns.forEach((b, i) => {
+        b.classList.remove('correct', 'wrong');
+        if (i === 1) b.classList.add('correct');
+        else if (i === state.cp4.q4) b.classList.add('wrong');
+      });
+      if (state.cp4.q4 === 1) pts += 20;
+
+      // Q5: correct = 1
+      const q5Btns = document.querySelectorAll('#akm-q5-opts .opt-btn');
+      q5Btns.forEach((b, i) => {
+        b.classList.remove('correct', 'wrong');
+        if (i === 1) b.classList.add('correct');
+        else if (i === state.cp4.q5) b.classList.add('wrong');
+      });
+      if (state.cp4.q5 === 1) pts += 20;
+
+      // Reveal all step-by-step explanations
+      for (let i = 1; i <= 5; i++) {
+        document.getElementById(`akm-exp-${i}`).classList.add('visible');
+      }
+
+      state.cp4.graded = true;
+      state.cp4.score = pts;
+      markCheckpointComplete(4);
+
+      const banner = document.getElementById('akm-total-score-banner');
+      banner.style.color = pts >= 80 ? 'var(--emerald-bright)' : 'var(--amber)';
+      banner.textContent = `🏆 Skor Asesmen Literasi Numerasimu: ${pts} / 100 Poin!`;
+    }
+
+    /* ==========================================================================
+       7. CHECKPOINT 5: RANGKUMAN TERPADU & SERTIFIKAT CETAK
+       ========================================================================== */
+    function publishCertificate() {
+      const nameVal = document.getElementById('cp5-student-name').value.trim();
+      const refVal = document.getElementById('cp5-final-reflection').value.trim();
+      const fb = document.getElementById('cp5-reflection-fb');
+
+      if (refVal.length < 10) {
+        fb.innerHTML = `<div class="feedback-msg feedback-err">✍️ Tuliskan refleksi akhirmu dalam satu kalimat utuh (minimal 10 karakter) sebelum menerbitkan kartu bukti belajar.</div>`;
+        return;
+      }
+
+      state.cp5.studentName = nameVal || 'Siswa SMP Kelas 8';
+      state.cp5.finalReflection = refVal;
+      markCheckpointComplete(5);
+      updateCertificateUI();
+
+      fb.innerHTML = `<div class="feedback-msg feedback-ok">🎓 Selamat! Kartu Bukti Belajar Mandiri NŪMA Bagian 3 telah diterbitkan dan siap dicetak.</div>`;
+    }
+
+    function updateCertificateUI() {
+      const done = Object.values(state.completedSteps).filter(Boolean).length;
+      const pct = Math.round((done / 5) * 100);
+      const missionsDone = Object.values(state.cp2.missions).filter(Boolean).length;
+      const scenDone = state.cp3.solvedScenarios.filter(Boolean).length;
+
+      document.getElementById('cert-student-name').textContent = state.cp5.studentName || 'Siswa SMP Kelas 8';
+      document.getElementById('cert-progress').textContent = `${pct}%`;
+      document.getElementById('cert-missions').textContent = `${missionsDone} / 3 Misi`;
+      document.getElementById('cert-scenarios').textContent = `${scenDone} / 3 Skenario`;
+      document.getElementById('cert-akm-score').textContent = `${state.cp4.score} / 100`;
+
+      document.getElementById('cert-mid-quote').textContent = state.cp2.midReflection
+        ? `"${state.cp2.midReflection}"`
+        : '(Belum diisi pada Checkpoint 2)';
+
+      document.getElementById('cert-final-quote').textContent = state.cp5.finalReflection
+        ? `"${state.cp5.finalReflection}"`
+        : '"Belum ada refleksi akhir yang disimpan."';
+    }
+
+    /* ==========================================================================
+       8. INITIALIZATION ON DOM LOAD
+       ========================================================================== */
+    function initAllModules() {
+      applyTheme(state.theme);
+      updateGlobalProgressUI();
+
+      // CP1 Init
+      document.getElementById('cp1-custom-a').value = state.cp1.customA;
+      document.getElementById('cp1-custom-b').value = state.cp1.customB;
+      selectCp1Func(state.cp1.funcKey);
+      if (state.cp1.quizSolved) {
+        document.getElementById('cp1-quiz-badge').textContent = 'Terjawab Benar ✓';
+        document.getElementById('cp1-quiz-badge').className = 'pill-tag pill-emerald';
+      }
+
+      // CP2 Init
+      document.getElementById('slider-a').value = state.cp2.a;
+      document.getElementById('slider-b').value = state.cp2.b;
+      document.getElementById('cp2-mid-reflection').value = state.cp2.midReflection || '';
+      onExplorerParamChange();
+
+      // CP3 Init
+      selectScenario(state.cp3.activeScenario);
+
+      // CP4 Init
+      if (state.cp4.q1 !== null) {
+        document.querySelectorAll('#akm-q1-opts .opt-btn')[state.cp4.q1]?.classList.add('selected');
+      }
+      state.cp4.q2.forEach((val, rIdx) => {
+        if (val !== null) {
+          document.querySelectorAll(`.tf-btn[data-row="${rIdx}"]`).forEach(b => {
+            b.classList.toggle('active', (b.dataset.val === 'true') === val);
+          });
+        }
+      });
+      document.getElementById('akm-q3-input').value = state.cp4.q3 || '';
+      if (state.cp4.q4 !== null) {
+        document.querySelectorAll('#akm-q4-opts .opt-btn')[state.cp4.q4]?.classList.add('selected');
+      }
+      if (state.cp4.q5 !== null) {
+        document.querySelectorAll('#akm-q5-opts .opt-btn')[state.cp4.q5]?.classList.add('selected');
+      }
+      if (state.cp4.graded) {
+        gradeAllAkmQuestions();
+      }
+
+      // CP5 Init
+      document.getElementById('cp5-student-name').value = state.cp5.studentName || '';
+      document.getElementById('cp5-final-reflection').value = state.cp5.finalReflection || '';
+      updateCertificateUI();
+
+      goToCheckpoint(state.currentStep || 1);
+    }
+
+    window.addEventListener('DOMContentLoaded', initAllModules);
+  </script>
+
+  <script>
+  /* ===== Penghubung antar-modul (standalone & di dalam hub) ===== */
+  (function(){
+    var MOD=3,FILES={0:'index.html',1:'modul-1.html',2:'modul-2.html',3:'modul-3.html'},KEYS={"1": "numa_relasi_fungsi_bagian1_v1", "2": "numa_relasi_fungsi_bagian2_v1", "3": "numa_relasi_fungsi_bagian3_v1"},inHub=false;
+    try{inHub=window.parent&&window.parent!==window}catch(e){}
+    if(inHub)document.documentElement.classList.add('in-hub');
+    window.numaGoModule=function(n){if(inHub){parent.postMessage({numa:true,type:'goto',module:n},'*')}else{location.href=FILES[n]}};
+    function doneOf(n){try{var r=localStorage.getItem(KEYS[n]);if(!r)return 0;return Object.values(JSON.parse(r).completedSteps||{}).filter(Boolean).length}catch(e){return 0}}
+    function refresh(){[1,2,3].forEach(function(n){var el=document.querySelector('.mod-link[data-mod="'+n+'"] .mod-prog');if(el)el.textContent=doneOf(n)+'/5'})}
+    function report(){refresh();if(!inHub)return;try{parent.postMessage({numa:true,type:'progress',module:MOD,done:Object.values(state.completedSteps).filter(Boolean).length,theme:state.theme},'*')}catch(e){}}
+    document.querySelectorAll('[data-mod]').forEach(function(el){el.addEventListener('click',function(e){e.preventDefault();numaGoModule(+el.dataset.mod)})});
+    var home=document.getElementById('mf-home');if(home&&!inHub){home.textContent='↺ Kembali ke Bagian 1';home.dataset.mod='1'}
+    var _save=saveState;saveState=function(){_save.apply(this,arguments);report()};
+    window.addEventListener('message',function(e){var d=e.data;if(d&&d.numa&&d.type==='theme'&&(d.theme==='dark'||d.theme==='light')&&state.theme!==d.theme)applyTheme(d.theme)});
+    report();
+  })();
+  </script>
+</body>
+</html>
